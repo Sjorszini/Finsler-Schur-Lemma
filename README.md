@@ -1,0 +1,16 @@
+# Finsler Ricci–Schur research
+
+Research on the Ricci–Schur question for conic pseudo-Finsler metrics: explicit nonconstant Einstein coefficients, positive-definite and Lorentzian examples, full-slit obstructions, and null-jet rigidity.
+
+## Start here
+
+- [Explicit four-dimensional examples](research/FINSler-RICCI-SCHUR-EXPLICIT-4D.md)
+- [Einstein product construction](research/FINSler-RICCI-SCHUR-PRODUCT-CONSTRUCTION.md)
+- [Conic existence in all dimensions n ≥ 3](research/FINSler-RICCI-SCHUR-CONIC-COUNTEREXAMPLES.md)
+- [Five-dimensional Lorentzian example](research/FINSler-RICCI-SCHUR-EXPLICIT-LORENTZIAN.md)
+- [Full-slit obstructions](research/FINSler-RICCI-SCHUR-FULL-SLIT.md)
+- [Four-dimensional null-jet rigidity](research/FINSler-RICCI-SCHUR-NULL-JET-RIGIDITY.md)
+- [Research handoff](research/HANDOFF-2026-12-10-finsler-ricci-schur-products.md)
+- [Symbolic audit scripts](research/scripts/)
+
+The conic counterexamples are not full-slit regular; the full-slit problem remains open in this research. Literature priority is not established, and the mathematical derivations and symbolic checks are not Lean formalizations. The original source is [LeanProject at the migration snapshot](https://github.com/Sjorszini/LeanProject/tree/0cba675bfd43afea3f2be5dc2e0c0e78801e40a5). Unrelated Einstein–Killing and Pfeifer–Wohlfarth research remains there.
