@@ -30,3 +30,8 @@ Source blob `73d258176eb49e54f8149db81c2e276561fea01e` matches the locally compi
 
 Latest exposition revision: the implicit quadratic equation is separately numbered (3), with r=phi F-y^t as (4). Every implicit differentiation explicitly names its equation and the variables held fixed. The base derivative (6) is derived once and reused in normal coordinates. Heefer's conventions and Delta G notation remain unchanged. The AMS draft uses 10pt to retain four pages.
 Source blob `9b5e3d5ac0f3f3ee57ef9976e63ddd00285e9976` matches the locally compiled four-page PDF; PDF not uploaded to GitHub.
+
+## Sharpness of the Bao–Robles bound
+
+Latest exposition revision: the abstract, introduction, and post-corollary discussion explicitly stress that the strict Bao–Robles bound is sharp. Their strong-convexity criterion in §2.1.2, p. 218, and Schur lemma (Lemma 11, p. 242) were checked directly. The strict norm inequality <1 cannot be replaced by <=1 in the conic setting. Mathematical content and proof unchanged.
+Source blob `2cd0a56a5008a739b3ee4aab50b278205f56006a` matches the locally compiled four-page PDF; PDF not uploaded to GitHub.

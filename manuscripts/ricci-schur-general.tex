@@ -13,12 +13,12 @@
 \keywords{Conic Finsler metric, Randers metric, pseudo-Finsler metric, Einstein metric, Schur lemma}
 \begin{document}
 \begin{abstract}
-We construct conic pseudo-Finsler Lagrangians of critical Randers type with nonconstant Einstein coefficient in every dimension at least three and every signature. The construction starts with a pseudo-Riemannian metric $h$ and a positive function $\phi$ on a manifold of one dimension less. The Finsler--Ricci scalar is the sum of the Ricci curvature of $h$ in the transverse direction and $\tfrac12\Delta_h\phi$ times the Lagrangian. In particular, when $h$ is Ricci-flat, the Einstein coefficient is determined by a linear equation for $\phi$. In positive-definite signature the domain omits precisely one ray in each tangent space.
+We construct conic pseudo-Finsler Lagrangians of critical Randers type with nonconstant Einstein coefficient in every dimension at least three and every signature. The construction starts with a pseudo-Riemannian metric $h$ and a positive function $\phi$ on a manifold of one dimension less. The Finsler--Ricci scalar is the sum of the Ricci curvature of $h$ in the transverse direction and $\tfrac12\Delta_h\phi$ times the Lagrangian. In particular, when $h$ is Ricci-flat, the Einstein coefficient is determined by a linear equation for $\phi$. In positive-definite signature the domain omits precisely one ray in each slit tangent space, showing that the strict bound $\|\beta\|_\alpha<1$ in the Ricci--Schur lemma of Bao and Robles is sharp.
 \end{abstract}
 \maketitle
 
 \section{Introduction and main result}
-Bao and Robles proved that an Einstein Randers metric in dimension at least three has constant Einstein coefficient under the usual regularity condition $\|\beta\|_\alpha<1$ \cite[Lemma 11]{BR}. At $\|\beta\|_\alpha=1$, the fundamental tensor may still be positive definite on an open conic domain \cite{JS,TY}. Tang and Yu describe the unit-norm case as parabolic in their study of singular Randers metrics of constant Ricci curvature \cite{TY}. We show that in this critical case the Einstein coefficient need not be constant, even when only a single ray is excluded from each tangent space. The same construction works in arbitrary signature.
+Bao and Robles proved that an Einstein Randers metric in dimension at least three has constant Einstein coefficient under the strong-convexity condition $\|\beta\|_\alpha<1$ \cite[\S 2.1.2 and Lemma 11]{BR}. At $\|\beta\|_\alpha=1$, the fundamental tensor may still be positive definite on an open conic domain \cite{JS,TY}. Tang and Yu describe the unit-norm case as parabolic in their study of singular Randers metrics of constant Ricci curvature \cite{TY}. We show that the strict bound is sharp: the Ricci--Schur conclusion fails already at $\|\beta\|_\alpha=1$, even when only a single ray is excluded from each slit tangent space. Thus the strict inequality cannot be relaxed to $\|\beta\|_\alpha\leq 1$ in the conic setting. The same construction works in arbitrary signature.
 
 Here the Einstein condition is $\Ric=\lambda L$, where $\Ric$ is the two-homogeneous Finsler--Ricci scalar, $L$ is the Finsler Lagrangian, and $\lambda$ is a function on the base.
 
@@ -58,7 +58,7 @@ The construction is of Randers type $F=\alpha+\beta$, with
  \alpha^2=\phi^{-2}(y^t)^2+\phi^{-1}h_{ij}y^iy^j,
  \qquad \beta=\phi^{-1}dt(y).
 \]
-The squared norm of the one-form $\phi^{-1}dt$ with respect to the pseudo-Riemannian metric defining $\alpha^2$ is $1$. Thus in positive-definite signature the examples lie precisely at the threshold $\|\beta\|_\alpha=1$. In indefinite signature we claim regularity only on the indicated open cone, not on the entire slit tangent bundle or at the boundary of the cone.
+The squared norm of the one-form $\phi^{-1}dt$ with respect to the pseudo-Riemannian metric defining $\alpha^2$ is $1$. Thus Corollary~\ref{cor:all} establishes the sharpness of the Bao--Robles bound in positive-definite signature: even at the threshold $\|\beta\|_\alpha=1$, the Einstein coefficient need not be constant. In indefinite signature we claim regularity only on the indicated open cone, not on the entire slit tangent bundle or at the boundary of the cone.
 
 \section{Proof of Theorem~\ref{thm:main}}
 Latin indices range over the transverse coordinates and Greek indices range over all coordinates (including $x^t=t$). We use the notation
