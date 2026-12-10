@@ -2,7 +2,19 @@
 
 Research on the Ricci–Schur question: full-slit positive-definite analytic counterexamples, conic explicit examples, and rigidity results.
 
-## Start here
+## Current priority — read first
+
+**[Consolidated handoff](HANDOFF.md)** — current objective, exact nonlinear full-slit candidate, ruled-out ansätze, next steps, review status, and manuscript/PDF status.
+
+Find the simplest exact nonlinear counterexample to Ric_L = lambda(x)L with nonconstant lambda, preferably an elementary closed-form full-slit metric in any signature or dimension >= 3. Do not prioritize flag curvature, completeness, compactness, distance geometry, or PW cosmology.
+
+**Best current constructive candidate:** [Dimension-three direct integral iteration](research/FINSler-RICCI-SCHUR-DIRECT-INTEGRAL-COUNTEREXAMPLE.md), supported by the [general analytic existence argument](research/FINSler-RICCI-SCHUR-FULL-SLIT-EXISTENCE.md). No elementary finite formula yet; independent mathematical review and literature priority audit pending.
+
+**Latest negative result:** [Nonreversible rational/log-rational spherical obstruction](research/FINSler-RICCI-SCHUR-NONREVERSIBLE-RATIONAL-OBSTRUCTION.md). Next: nonspherical or genuinely nonrational algebraic ansätze.
+
+**Separate manuscript:** [Revision suggestions](manuscripts/ricci-schur-conic-revision-suggestions.md) and [archive manifest](manuscripts/README.md). Original PDF not yet uploaded.
+
+## Research archive
 
 **Latest main result:** [Full-slit positive-definite counterexamples by analytic implicit function theorem](research/FINSler-RICCI-SCHUR-FULL-SLIT-EXISTENCE.md). For every n ≥ 3 and any analytic radial Einstein coefficient, a local-in-base reversible Finsler metric regular in every nonzero direction is constructed. Mathematical proof and executed symbolic checks; independent review and literature priority audit pending.
 
@@ -62,6 +74,10 @@ Research on the Ricci–Schur question: full-slit positive-definite analytic cou
 - [Previous research handoff](research/HANDOFF-2026-12-10-finsler-schur-tang-yu.md)
 - [Navigation handoff](research/HANDOFF-2026-12-10-finsler-schur-navigation.md)
 - [Product construction handoff](research/HANDOFF-2026-12-10-finsler-ricci-schur-products.md)
+- [Historical handoff: finsler-ricci-schur-explicit-4d](research/HANDOFF-2026-12-10-finsler-ricci-schur-explicit-4d.md)
+- [Historical handoff: finsler-ricci-schur-full-slit](research/HANDOFF-2026-12-10-finsler-ricci-schur-full-slit.md)
+- [Historical handoff: finsler-ricci-schur-null-jets](research/HANDOFF-2026-12-10-finsler-ricci-schur-null-jets.md)
+- [Historical handoff: finsler-ricci-schur](research/HANDOFF-2026-12-10-finsler-ricci-schur.md)
 - [Symbolic audit scripts](research/scripts/)
 
 The earlier conic counterexamples are not full-slit regular; the new spherical construction addresses full-slit regularity in positive signature on a local base ball. No elementary closed form or global completeness is claimed. Literature priority is not established, and the mathematical derivations and symbolic checks are not Lean formalizations. The original source is [LeanProject at the migration snapshot](https://github.com/Sjorszini/LeanProject/tree/0cba675bfd43afea3f2be5dc2e0c0e78801e40a5). Unrelated Einstein–Killing and Pfeifer–Wohlfarth research remains there.
