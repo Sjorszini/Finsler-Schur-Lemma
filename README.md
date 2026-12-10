@@ -1,8 +1,10 @@
 # Finsler Ricci–Schur research
 
-Research on the Ricci–Schur question for conic pseudo-Finsler metrics: explicit nonconstant Einstein coefficients, positive-definite and Lorentzian examples, full-slit obstructions, and null-jet rigidity.
+Research on the Ricci–Schur question: full-slit positive-definite analytic counterexamples, conic explicit examples, and rigidity results.
 
 ## Start here
+
+**Latest main result:** [Full-slit positive-definite counterexamples by analytic implicit function theorem](research/FINSler-RICCI-SCHUR-FULL-SLIT-EXISTENCE.md). For every n ≥ 3 and any analytic radial Einstein coefficient, a local-in-base reversible Finsler metric regular in every nonzero direction is constructed. Mathematical proof and executed symbolic checks; independent review and literature priority audit pending.
 
 - [Explicit four-dimensional examples](research/FINSler-RICCI-SCHUR-EXPLICIT-4D.md)
 - [Einstein product construction](research/FINSler-RICCI-SCHUR-PRODUCT-CONSTRUCTION.md)
@@ -19,7 +21,8 @@ Research on the Ricci–Schur question for conic pseudo-Finsler metrics: explici
 - [Accelerating FLRW-like PW solutions with variable cosmological coefficient](research/FINSler-PW-VARIABLE-LAMBDA-FLRW.md)
 - [Explicit cubic expansion of the tuned PW cosmology](research/FINSler-PW-FLRW-CUBIC-EXPANSION.md)
 - [Broad-cone PW cosmology and regular-null rigidity](research/FINSler-PW-BROAD-CONE-RIGIDITY.md)
-- [Latest research handoff](research/HANDOFF-2026-12-10-finsler-schur-pw-broad-cone.md)
+- [Latest research handoff](research/HANDOFF-2026-12-10-finsler-schur-full-slit-existence.md)
+- [Broad-cone PW handoff](research/HANDOFF-2026-12-10-finsler-schur-pw-broad-cone.md)
 - [Cubic PW expansion handoff](research/HANDOFF-2026-12-10-finsler-schur-pw-cubic.md)
 - [PW cosmology handoff](research/HANDOFF-2026-12-10-finsler-schur-pw-cosmology.md)
 - [Closed-form search handoff](research/HANDOFF-2026-12-10-finsler-schur-closed-form.md)
@@ -31,4 +34,4 @@ Research on the Ricci–Schur question for conic pseudo-Finsler metrics: explici
 - [Product construction handoff](research/HANDOFF-2026-12-10-finsler-ricci-schur-products.md)
 - [Symbolic audit scripts](research/scripts/)
 
-The conic counterexamples are not full-slit regular; the full-slit problem remains open in this research. Literature priority is not established, and the mathematical derivations and symbolic checks are not Lean formalizations. The original source is [LeanProject at the migration snapshot](https://github.com/Sjorszini/LeanProject/tree/0cba675bfd43afea3f2be5dc2e0c0e78801e40a5). Unrelated Einstein–Killing and Pfeifer–Wohlfarth research remains there.
+The earlier conic counterexamples are not full-slit regular; the new spherical construction addresses full-slit regularity in positive signature on a local base ball. No elementary closed form or global completeness is claimed. Literature priority is not established, and the mathematical derivations and symbolic checks are not Lean formalizations. The original source is [LeanProject at the migration snapshot](https://github.com/Sjorszini/LeanProject/tree/0cba675bfd43afea3f2be5dc2e0c0e78801e40a5). Unrelated Einstein–Killing and Pfeifer–Wohlfarth research remains there.
