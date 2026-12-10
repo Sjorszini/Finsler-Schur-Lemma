@@ -11,7 +11,9 @@ Research on the Ricci–Schur question for conic pseudo-Finsler metrics: explici
 - [Full-slit obstructions](research/FINSler-RICCI-SCHUR-FULL-SLIT.md)
 - [Four-dimensional null-jet rigidity](research/FINSler-RICCI-SCHUR-NULL-JET-RIGIDITY.md)
 - [Critical Randers navigation and rescaled geometry](research/FINSler-RICCI-SCHUR-CRITICAL-NAVIGATION.md)
-- [Latest research handoff](research/HANDOFF-2026-12-10-finsler-schur-navigation.md)
+- [Tang–Yu comparison and independent curvature derivation](research/FINSler-RICCI-SCHUR-TANG-YU-COMPARISON.md)
+- [Latest research handoff](research/HANDOFF-2026-12-10-finsler-schur-tang-yu.md)
+- [Navigation handoff](research/HANDOFF-2026-12-10-finsler-schur-navigation.md)
 - [Product construction handoff](research/HANDOFF-2026-12-10-finsler-ricci-schur-products.md)
 - [Symbolic audit scripts](research/scripts/)
 

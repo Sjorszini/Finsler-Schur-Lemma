@@ -1,0 +1,3 @@
+# 10 December 2026 — Tang–Yu comparison
+
+Read arXiv:1705.11111v2 pp. 6–8 and 16–17. Added [comparison and independent tensor derivation](FINSler-RICCI-SCHUR-TANG-YU-COMPARISON.md), with variable Einstein coefficient in their pointwise criterion and substitution for the product construction. The paper already discusses parabolic navigation degeneracy; its examples assume constant Ricci coefficient. Positive-signature alpha is within its stated tensor setting; Lorentzian extension is formal algebra and separately supported by our direct spray proof. No new symbolic execution or Lean checks. No exhaustive novelty claim. Continue checking subsequent literature.
