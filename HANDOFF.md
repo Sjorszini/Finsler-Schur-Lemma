@@ -4,6 +4,8 @@ Last consolidated: 10 December 2026. Research snapshot before this handoff: `a80
 
 ## Current manuscript (author's latest decision)
 
+Convention update: the manuscript now follows Heefer's thesis equations (1.15), (2.14), (2.32), (2.34), with $\ddot x^\mu+G^\mu=0$, $N^\mu{}_\nu=\tfrac12\bar\partial_\nu G^\mu$, $G=G_0+T$, and $A^\mu{}_\nu=\tfrac12\bar\partial_\nu T^\mu$. The curvature identity and Einstein coefficient are unchanged.
+
 The author chose the single general critical Randers/Poisson theorem as the paper, in arbitrary signature on a pseudo-Riemannian transverse background. Use the [revised LaTeX draft](manuscripts/ricci-schur-general.tex), with coordinate proof, $y^t$ not $a$, and spray difference $T^\mu$ not $D^\mu$. It compiles to four pages, preserves the original references and includes the example $\phi=v^3$. No flag curvature, completeness, or full-slit series in this paper. Independent review and literature priority audit are still pending. Revised PDF delivered locally, not uploaded; original PDF remains unchanged. The separate ongoing research objective below is retained for later work.
 
 ## Current objective (author's explicit priority)

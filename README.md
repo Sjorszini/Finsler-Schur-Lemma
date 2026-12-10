@@ -4,6 +4,8 @@ Research on the Ricci–Schur question: full-slit positive-definite analytic cou
 
 ## Current manuscript draft (10 December 2026)
 
+Convention update: the manuscript now follows Heefer's thesis equations (1.15), (2.14), (2.32), (2.34), with $\ddot x^\mu+G^\mu=0$, $N^\mu{}_\nu=\tfrac12\bar\partial_\nu G^\mu$, $G=G_0+T$, and $A^\mu{}_\nu=\tfrac12\bar\partial_\nu T^\mu$. The curvature identity and Einstein coefficient are unchanged.
+
 **[Revised all-signatures conic Randers paper (LaTeX)](manuscripts/ricci-schur-general.tex).** Author chose to present just the general Poisson construction, with detailed coordinate proof, notation $y^t$, and spray difference $T^\mu$. The original uploaded PDF remains unchanged and is not in GitHub; the revised PDF was compiled locally and is delivered in chat. The full-slit project is separate from this paper.
 
 ## Current priority — read first

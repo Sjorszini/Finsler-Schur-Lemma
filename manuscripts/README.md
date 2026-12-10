@@ -15,3 +15,8 @@ The PDF was available in the local analysis container but could not be transferr
 ## Revised paper
 
 [ricci-schur-general.tex](ricci-schur-general.tex) is the new complete LaTeX manuscript (10 December 2026), replacing the dimension-three-specific main result with the arbitrary-signature general theorem and coordinate proof. It was compiled locally with pdflatex twice, rendered and checked; source Git blob `817ae5476a586a046b12ac0c6ff802d74f86232b` matches the local source. Neither the revised compiled PDF nor the original uploaded PDF is archived as a binary in GitHub. Compile the revised source using `latexmk -pdf ricci-schur-general.tex`. Author details remain blank as in the original draft.
+
+## Full-spray convention revision
+
+Convention update: the manuscript now follows Heefer's thesis equations (1.15), (2.14), (2.32), (2.34), with $\ddot x^\mu+G^\mu=0$, $N^\mu{}_\nu=\tfrac12\bar\partial_\nu G^\mu$, $G=G_0+T$, and $A^\mu{}_\nu=\tfrac12\bar\partial_\nu T^\mu$. The curvature identity and Einstein coefficient are unchanged.
+Current source blob `4e0f6f6c12832148c0febed5863f1cb057f65ac3` matches the locally compiled revised four-page PDF. The PDF has not been uploaded to GitHub. Prior half-spray source remains in Git history.
