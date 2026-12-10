@@ -1,0 +1,185 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1.15in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\A}{\mathcal A}
+\newcommand{\by}{\bar\partial}
+\title[The Ricci--Schur lemma for conic Randers metrics]{The Ricci--Schur lemma fails for conic Randers metrics in all signatures}
+\subjclass[2020]{53B40}
+\keywords{Conic Finsler metric, Randers metric, pseudo-Finsler metric, Einstein metric, Schur lemma}
+\begin{document}
+\begin{abstract}
+We construct conic pseudo-Finsler Lagrangians of critical Randers type with nonconstant Einstein coefficient in every dimension at least three and every signature. The construction starts with a pseudo-Riemannian metric $h$ and a positive function $\phi$ on a manifold of one dimension less. The Finsler--Ricci scalar is the sum of the Ricci curvature of $h$ in the transverse direction and $\tfrac12\Delta_h\phi$ times the Lagrangian. In particular, when $h$ is Ricci-flat, the Einstein coefficient is determined by a linear equation for $\phi$. In positive-definite signature the domain omits precisely one ray in each tangent space.
+\end{abstract}
+\maketitle
+
+\section{Introduction and main result}
+Bao and Robles proved that an Einstein Randers metric in dimension at least three has constant Einstein coefficient under the usual regularity condition $\|\beta\|_\alpha<1$ \cite[Lemma 11]{BR}. At $\|\beta\|_\alpha=1$, the fundamental tensor may still be positive definite on an open conic domain \cite{JS,TY}. Tang and Yu describe the unit-norm case as parabolic in their study of singular Randers metrics of constant Ricci curvature \cite{TY}. We show that in this critical case the Einstein coefficient need not be constant, even when only a single ray is excluded from each tangent space. The same construction works in arbitrary signature.
+
+Here the Einstein condition is $\Ric=\lambda L$, where $\Ric$ is the two-homogeneous Finsler--Ricci scalar, $L$ is the Finsler Lagrangian, and $\lambda$ is a function on the base.
+
+\begin{theorem}\label{thm:main}
+Let $(N,h)$ be a pseudo-Riemannian manifold of dimension $n-1$, let $\phi\in C^\infty(N)$ be strictly positive, and set $M=\R\times N$. In product coordinates $(t,x^i)$ with fiber coordinates $(y^t,y^i)$, put
+\begin{equation}\label{eq:F}
+ F=\frac{\sqrt{(y^t)^2+\phi h_{ij}y^iy^j}+y^t}{\phi}.
+\end{equation}
+On the open conic domain
+\[
+ \A=\{(x,y)\in TM:(y^t)^2+\phi h_{ij}y^iy^j>0,\ F>0\},
+\]
+the Lagrangian $L=F^2$ has a nondegenerate fundamental tensor of the same signature as $dt^2+h$. Its Ricci scalar satisfies
+\begin{equation}\label{eq:ric}
+ \Ric=\Ric^h_{ij}y^iy^j+\frac12\Delta_h\phi\,L,
+\end{equation}
+where $\Delta_h\phi=h^{ij}\nabla^h_i\nabla^h_j\phi$. In particular, $L$ is Einstein on $\A$ if and only if $h$ is Ricci-flat, in which case $\lambda=\tfrac12\Delta_h\phi$.
+\end{theorem}
+
+\begin{corollary}\label{cor:all}
+The Ricci--Schur lemma fails for conic pseudo-Finsler Lagrangians in every dimension $n\geq3$ and every signature. In positive-definite signature, examples exist whose domains omit precisely one ray in each tangent space and whose Einstein coefficients have nowhere-vanishing differential.
+\end{corollary}
+
+\begin{proof}
+Take $h$ to be a constant pseudo-inner product on $\R^{n-1}$, choose an orthonormal transverse coordinate $v$ with $h^{vv}=\varepsilon\in\{1,-1\}$, and set $\phi=v^3$ on $v>0$. By Theorem~\ref{thm:main},
+\[
+ F=\frac{\sqrt{(y^t)^2+v^3h_{ij}y^iy^j}+y^t}{v^3},
+ \qquad \Ric=3\varepsilon v F^2.
+\]
+Thus $d\lambda=3\varepsilon\,dv$ is nowhere zero. Varying the signature of $h$ gives every signature with at least one positive direction; replacing $L$ by $-L$ preserves the spray and reverses the signature and the sign of $\lambda$.
+
+If $h$ is positive definite, the square root in \eqref{eq:F} is positive for every nonzero $y$, and $F=0$ holds precisely on the negative $\partial_t$-ray. Thus $\A$ omits exactly that ray in the slit tangent space.
+\end{proof}
+
+The construction is of Randers type $F=\alpha+\beta$, with
+\[
+ \alpha^2=\phi^{-2}(y^t)^2+\phi^{-1}h_{ij}y^iy^j,
+ \qquad \beta=\phi^{-1}dt(y).
+\]
+The squared norm of the one-form $\phi^{-1}dt$ with respect to the pseudo-Riemannian metric defining $\alpha^2$ is $1$. Thus in positive-definite signature the examples lie precisely at the threshold $\|\beta\|_\alpha=1$. In indefinite signature we claim regularity only on the indicated open cone, not on the entire slit tangent bundle or at the boundary of the cone.
+
+\section{Proof of Theorem~\ref{thm:main}}
+Latin indices range over the transverse coordinates and Greek indices range over all coordinates (including $x^t=t$). We use the notation
+\[
+ r=\sqrt{(y^t)^2+\phi h_{ij}y^iy^j},\qquad
+ y_i=h_{ij}y^j,\qquad \phi_i=\partial_i\phi,\qquad
+ \phi^i=h^{ij}\phi_j,\qquad b=\phi_i y^i.
+\]
+Write $\partial_\mu=\partial/\partial x^\mu$ and $\by_\mu=\partial/\partial y^\mu$. By definition,
+\begin{equation}\label{eq:implicit}
+ \phi F^2-2y^tF-h_{ij}y^iy^j=0,\qquad r=\phi F-y^t.
+\end{equation}
+Vertical differentiation gives
+\begin{equation}\label{eq:vertical}
+ \by_t F=\frac Fr,\qquad \by_i F=\frac{y_i}{r}.
+\end{equation}
+
+\subsection{Fundamental tensor}
+Let $g_{\mu\nu}=\tfrac12\by_\mu\by_\nu F^2$. Consider the vectors
+\[
+ V_i=\partial_i-\frac{y_i}{F}\partial_t.
+\]
+By \eqref{eq:vertical}, $V_i^\mu\by_\mu F=0$. Differentiating the first identity in \eqref{eq:implicit} twice vertically and contracting with $V_i,V_j$ gives
+\[
+ r\,V_i^\mu V_j^\nu\by_\mu\by_\nu F=h_{ij},
+ \qquad g(V_i,V_j)=\frac Fr h_{ij}.
+\]
+By homogeneity, $g(y,y)=F^2$ and $g(y,V_i)=F V_i^\mu\by_\mu F=0$. Since $\by_\mu F\,y^\mu=F>0$ and the $V_i$ are linearly independent, $(y,V_1,\ldots,V_{n-1})$ is a basis. In this basis the matrix of the fundamental tensor is
+\[
+ \begin{pmatrix}F^2&0\\0&\dfrac Fr h_{ij}\end{pmatrix}.
+\]
+As $F,r>0$, this proves the claimed nondegeneracy and signature.
+
+\subsection{Geodesic spray}
+We use the convention $\ddot x^\mu+2G^\mu=0$. Along an affinely parametrized geodesic of $L=F^2$, the energy $y^\mu\by_\mu L-L=L$ is conserved, so $F$ is constant. Since $t$ is cyclic, the Euler--Lagrange equations also conserve $\by_t L=2F^2/r$, and hence $r$ is constant.
+
+For the transverse coordinates, equations \eqref{eq:implicit} and \eqref{eq:vertical} give
+\[
+ \by_i L=\frac{2F}{r}h_{ij}y^j,\qquad
+ \partial_i L=\frac Fr\bigl(\partial_i h_{jk}y^jy^k-F^2\phi_i\bigr).
+\]
+Since $F/r$ is constant along geodesics, the transverse Euler--Lagrange equations reduce to
+\[
+ 2\frac{d}{d\tau}(h_{ij}y^j)-\partial_i h_{jk}y^jy^k=-F^2\phi_i,
+\]
+where $\tau$ is the affine parameter. Equivalently, if $\Gamma^i_{jk}$ are the Christoffel symbols of $h$, then
+\[
+ \ddot x^i+\Gamma^i_{jk}y^jy^k=-\frac12F^2\phi^i.
+\]
+Differentiating $y^t=\phi F-r$ along the geodesic gives $\ddot t=Fb$. The spray coefficients are therefore
+\begin{equation}\label{eq:spray}
+ G^t=-\frac12Fb,\qquad G^i=\frac12\Gamma^i_{jk}y^jy^k+\frac14F^2\phi^i.
+\end{equation}
+Write $G^\mu=G_0^\mu+T^\mu$, where $G_0$ is the Levi-Civita spray of $dt^2+h$. Then
+\begin{equation}\label{eq:T}
+ T^t=-\frac12Fb,\qquad T^i=\frac14F^2\phi^i.
+\end{equation}
+
+\subsection{Vertical derivatives}
+Put $A^\mu{}_{\nu}=\by_\nu T^\mu$. Using \eqref{eq:vertical}, we obtain
+\[
+ \begin{aligned}
+ A^t{}_t&=-\frac{Fb}{2r},&
+ A^t{}_j&=-\frac{by_j}{2r}-\frac F2\phi_j,\\
+ A^i{}_t&=\frac{F^2}{2r}\phi^i,&
+ A^i{}_j&=\frac{F}{2r}\phi^iy_j.
+ \end{aligned}
+\]
+Since $\phi^iy_i=b$, it follows that
+\begin{equation}\label{eq:trace}
+ \tr A=-\frac{Fb}{2r}+\frac{F}{2r}\phi^iy_i=0.
+\end{equation}
+Furthermore,
+\begin{align*}
+ \tr(A^2)&=(A^t{}_t)^2+2A^t{}_iA^i{}_t+A^i{}_jA^j{}_i\\
+ &=\frac{F^2b^2}{4r^2}-\frac{F^2b^2}{2r^2}
+   -\frac{F^3}{2r}\phi_i\phi^i+\frac{F^2b^2}{4r^2}.
+\end{align*}
+The terms containing $b^2$ cancel, leaving
+\begin{equation}\label{eq:trace2}
+ \tr(A^2)=-\frac{F^3}{2r}\phi_i\phi^i.
+\end{equation}
+
+\subsection{Base derivatives}
+At an arbitrary base point, choose normal coordinates for $h$, so that $\partial_k h_{ij}=0$ and $\Gamma^i_{jk}=0$ there. Differentiating \eqref{eq:implicit} with respect to $x^i$ at this point gives
+\[
+ \partial_i F=-\frac{F^2}{2r}\phi_i.
+\]
+Since $T^\mu$ is independent of $t$, equation \eqref{eq:T} yields
+\begin{align}
+ 2\partial_\mu T^\mu
+ &=\frac12\partial_i(F^2\phi^i)
+ =F\phi^i\partial_i F+\frac12F^2\partial_i\phi^i\notag\\
+ &=-\frac{F^3}{2r}\phi_i\phi^i+\frac12F^2\Delta_h\phi.\label{eq:div}
+\end{align}
+
+\subsection{Ricci curvature}
+With our spray convention, the nonlinear connection coefficients are $N^\mu{}_{\nu}=\by_\nu G^\mu$, and the Ricci scalar is (cf.~\cite[\S 2.3]{H}, using half the spray coefficients of that reference)
+\begin{equation}\label{eq:ricformula}
+ \Ric=2\partial_\mu G^\mu-y^\nu\partial_\nu N^\mu{}_{\mu}
+ +2G^\nu\by_\nu N^\mu{}_{\mu}-N^\mu{}_{\nu}N^\nu{}_{\mu}.
+\end{equation}
+By \eqref{eq:trace}, $\by_\mu T^\mu=0$ identically, so the trace of the nonlinear connection is unchanged from the background spray. In the chosen normal coordinates, $G_0$ and its vertical derivatives vanish at the base point. Subtracting the Ricci scalar $\Ric_0$ of $G_0$ from \eqref{eq:ricformula} therefore gives
+\begin{align*}
+ \Ric-\Ric_0&=2\partial_\mu T^\mu-\tr(A^2)\\
+ &=-\frac{F^3}{2r}\phi_i\phi^i+\frac12F^2\Delta_h\phi
+ +\frac{F^3}{2r}\phi_i\phi^i\\
+ &=\frac12F^2\Delta_h\phi,
+\end{align*}
+where we used \eqref{eq:trace2} and \eqref{eq:div}. Since $G_0$ is the Levi-Civita spray of $dt^2+h$, we have $\Ric_0=\Ric^h_{ij}y^iy^j$. This proves \eqref{eq:ric} at the arbitrary chosen point and hence on all of $\A$.
+
+\subsection{Einstein condition}
+If $h$ is Ricci-flat, the Einstein condition follows immediately from \eqref{eq:ric}. Conversely, suppose $\Ric=\lambda L$. Taking $y^i=0$ and $y^t>0$ in \eqref{eq:ric} gives $\lambda=\tfrac12\Delta_h\phi$. Consequently $\Ric^h_{ij}y^iy^j=0$ on $\A$. Every transverse velocity occurs in an admissible direction by taking $y^t$ sufficiently large and positive. Polarization yields $\Ric^h_{ij}=0$, completing the proof. \qed
+
+\section{Prescribing the Einstein coefficient}
+For flat $h$, the construction reduces the Einstein equation to $\Delta_h\phi=2\lambda$. In particular, with the transverse coordinate $v$ used in Corollary~\ref{cor:all}, every smooth function $\lambda(v)$ is realized locally by solving $\phi''=2\varepsilon\lambda(v)$ and adding a constant to make $\phi$ positive. For positive-definite Ricci-flat $h$ one may more generally prescribe any smooth transverse function locally by solving the Poisson equation and adding a constant. Thus the failure of Ricci--Schur in this conic class is not restricted to an isolated example.
+
+\begin{thebibliography}{9}
+\bibitem{BR} D. Bao and C. Robles, \emph{Ricci and flag curvatures in Finsler geometry}, in A Sampler of Riemann--Finsler Geometry, Math. Sci. Res. Inst. Publ. 50, Cambridge University Press, 2004, 197--259.
+\bibitem{H} S. Heefer, \emph{Finsler Geometry, Spacetime \& Gravity}, Ph.D. thesis, Eindhoven University of Technology, 2024. arXiv:2404.09858.
+\bibitem{JS} M. A. Javaloyes and M. S\'anchez, \emph{On the definition and examples of Finsler metrics}, Ann. Sc. Norm. Super. Pisa Cl. Sci. (5) 13 (2014), 813--858.
+\bibitem{TY} X. Tang and C. Yu, \emph{Some remarks on Einstein--Randers metrics}, Differential Geom. Appl. 58 (2018), 83--102.
+\end{thebibliography}
+\end{document}

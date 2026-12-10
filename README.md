@@ -2,6 +2,10 @@
 
 Research on the Ricci–Schur question: full-slit positive-definite analytic counterexamples, conic explicit examples, and rigidity results.
 
+## Current manuscript draft (10 December 2026)
+
+**[Revised all-signatures conic Randers paper (LaTeX)](manuscripts/ricci-schur-general.tex).** Author chose to present just the general Poisson construction, with detailed coordinate proof, notation $y^t$, and spray difference $T^\mu$. The original uploaded PDF remains unchanged and is not in GitHub; the revised PDF was compiled locally and is delivered in chat. The full-slit project is separate from this paper.
+
 ## Current priority — read first
 
 **[Consolidated handoff](HANDOFF.md)** — current objective, exact nonlinear full-slit candidate, ruled-out ansätze, next steps, review status, and manuscript/PDF status.
