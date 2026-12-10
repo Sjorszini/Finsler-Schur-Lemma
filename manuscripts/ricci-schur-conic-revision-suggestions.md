@@ -57,3 +57,10 @@ Ideally include the short proof, as a proposition instead of a bare assertion: u
 - Reserve “arbitrary signature” for regular pseudo-Finsler conic Lagrangians (sign reversal covers negative definite signature). Strong convexity and the single missing ray are specific to positive signature.
 - Do not claim a regular full-slit Randers counterexample or a counterexample to the flag-curvature Schur lemma. The earlier separate full-slit non-Randers construction is not needed here.
 - If the unified family is included, the main contribution is not merely one counterexample but local prescription of the Einstein coefficient via a linear Poisson equation. Mentioning that feature in the conclusion or abstract is useful.
+
+
+## Further short improvement: global geodesic completeness
+
+The original example on all of R³ is already geodesically complete, in both affine parameter directions. Along each canonical geodesic both F and the cyclic momentum partial_(y^t)(F²)=2F²/|y| are conserved. Hence |y| is constant, and positivity of F prevents approaching the missing ray at any finite base point. The lifted curve stays in a compact subset of the regular conic domain on every bounded parameter interval, so the smooth geodesic ODE extends indefinitely.
+
+If the Poisson remark is included, a compact example on the flat torus in every n>=3 is obtained by phi=2+cos v, giving lambda=-cos(v)/2. This example is also geodesically complete. See [complete and compact critical Randers counterexamples](../research/FINSler-RICCI-SCHUR-COMPLETE-COMPACT.md) for the conserved-quantity proof in the entire Poisson class. The compact example has nonconstant lambda but not nowhere-vanishing differential.
