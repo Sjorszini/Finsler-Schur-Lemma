@@ -1,0 +1,3 @@
+# 10 December 2026 — Quantitative full-slit counterexample audit
+
+Rechecked triangular linearization and all 46 weighted derivative monomial types; executed independent rational multivariate Taylor-jet direct coordinate Ricci check at two points. Added [explicit quantitative construction](FINSler-RICCI-SCHUR-FULL-SLIT-QUANTITATIVE.md): contraction factor <0.151, explicit ball radius for lambda=|x|² in every n>=3, and tensor approximation/error bounds. Proof does not rely on numerical convergence or truncated series. No new elementary closed form, actual infinite-profile numerical evaluation, human review, Lean check, or exhaustive literature audit. Villaseñor HTML reopen failed, metadata/abstract search only. Next: independent human proof review and standalone paper.
