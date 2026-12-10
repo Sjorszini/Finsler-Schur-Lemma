@@ -14,6 +14,10 @@ Convention update: the manuscript now follows Heefer's thesis equations (1.15), 
 
 The author chose the single general critical Randers/Poisson theorem as the paper, in arbitrary signature on a pseudo-Riemannian transverse background. Use the [revised LaTeX draft](manuscripts/ricci-schur-general.tex), with coordinate proof, $y^t$ not $a$, and spray difference $\Delta G^\mu$. It compiles to four pages, preserves the original references and includes the example $\phi=v^3$. No flag curvature, completeness, or full-slit series in this paper. Independent review and literature priority audit are still pending. Revised PDF delivered locally, not uploaded; original PDF remains unchanged. The separate ongoing research objective below is retained for later work.
 
+## PW follow-up (11 December 2026)
+
+[Exact vacuum PW reduction for the Poisson–Randers construction](research/FINSler-RICCI-SCHUR-POISSON-PW-OBSTRUCTION.md): in dimension four the entire untwisted and twisted family can satisfy vacuum PW only with Ric=0. Derived full scalar residual, exact necessary/sufficient conditions, and mixed-signature examples with nonzero mean Landsberg but Ric-flat. No variable-Einstein-coefficient PW solution in this family. This is a separate investigation; manuscript unchanged. Exact rational jet checks executed in both definite transverse signatures, constant and variable twist. Independent review pending.
+
 ## Current objective (author's explicit priority)
 
 Find the simplest possible **exact nonlinear** Ricci–Schur counterexample, preferably an elementary closed-form metric regular on all of TM minus zero. Any signature and a single dimension are acceptable; dimension three is natural but not compulsory. A local base domain suffices. Seek Ric_L = lambda(x) L with d lambda nonzero somewhere (restrict locally if desired). Do not confuse full-slit regularity with a proper conic domain. Do not spend time on flag curvature, completeness, compactness, distance geometry, or PW cosmology unless the author explicitly changes priorities. Linearization is useful only as a tool toward an exact nonlinear result.

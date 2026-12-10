@@ -14,6 +14,10 @@ Convention update: the manuscript now follows Heefer's thesis equations (1.15), 
 
 **[Revised all-signatures conic Randers paper (LaTeX)](manuscripts/ricci-schur-general.tex).** Author chose to present just the general Poisson construction, with detailed coordinate proof, notation $y^t$, and spray difference $\Delta G^\mu$. The original uploaded PDF remains unchanged and is not in GitHub; the revised PDF was compiled locally and is delivered in chat. The full-slit project is separate from this paper.
 
+## PW follow-up (11 December 2026)
+
+[Exact vacuum PW reduction for the Poisson–Randers construction](research/FINSler-RICCI-SCHUR-POISSON-PW-OBSTRUCTION.md): in dimension four the entire untwisted and twisted family can satisfy vacuum PW only with Ric=0. Derived full scalar residual, exact necessary/sufficient conditions, and mixed-signature examples with nonzero mean Landsberg but Ric-flat. No variable-Einstein-coefficient PW solution in this family. This is a separate investigation; manuscript unchanged. Exact rational jet checks executed in both definite transverse signatures, constant and variable twist. Independent review pending.
+
 ## Current priority — read first
 
 **[Consolidated handoff](HANDOFF.md)** — current objective, exact nonlinear full-slit candidate, ruled-out ansätze, next steps, review status, and manuscript/PDF status.
