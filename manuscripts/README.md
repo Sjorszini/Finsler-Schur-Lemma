@@ -25,3 +25,8 @@ Current source blob `4e0f6f6c12832148c0febed5863f1cb057f65ac3` matches the local
 
 Current notation: $G^\mu=G_0^\mu+\Delta G^\mu$, with $A^\mu{}_\nu=\tfrac12\bar\partial_\nu\Delta G^\mu$. This supersedes the earlier $T^\mu$ notation; Heefer's full-spray convention is unchanged.
 Source blob `73d258176eb49e54f8149db81c2e276561fea01e` matches the locally compiled four-page PDF; PDF not uploaded to GitHub.
+
+## Implicit differentiation exposition
+
+Latest exposition revision: the implicit quadratic equation is separately numbered (3), with r=phi F-y^t as (4). Every implicit differentiation explicitly names its equation and the variables held fixed. The base derivative (6) is derived once and reused in normal coordinates. Heefer's conventions and Delta G notation remain unchanged. The AMS draft uses 10pt to retain four pages.
+Source blob `9b5e3d5ac0f3f3ee57ef9976e63ddd00285e9976` matches the locally compiled four-page PDF; PDF not uploaded to GitHub.

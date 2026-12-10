@@ -1,4 +1,4 @@
-\documentclass[11pt]{amsart}
+\documentclass[10pt]{amsart}
 \usepackage{amsmath,amssymb}
 \usepackage[margin=1.1in]{geometry}
 \newtheorem{theorem}{Theorem}
@@ -67,11 +67,19 @@ Latin indices range over the transverse coordinates and Greek indices range over
  y_i=h_{ij}y^j,\qquad \phi_i=\partial_i\phi,\qquad
  \phi^i=h^{ij}\phi_j,\qquad b=\phi_i y^i.
 \]
-Write $\partial_\mu=\partial/\partial x^\mu$ and $\by_\mu=\partial/\partial y^\mu$. By definition,
+Write $\partial_\mu=\partial/\partial x^\mu$ and $\by_\mu=\partial/\partial y^\mu$. Rather than differentiating the square root in \eqref{eq:F}, we use the implicit quadratic equation
 \begin{equation}\label{eq:implicit}
- \phi F^2-2y^tF-h_{ij}y^iy^j=0,\qquad r=\phi F-y^t.
+ \phi F^2-2y^tF-h_{ij}y^iy^j=0.
 \end{equation}
-Vertical differentiation gives
+This follows by squaring $\phi F-y^t=r$. We also retain the identity
+\begin{equation}\label{eq:r}
+ r=\phi F-y^t>0.
+\end{equation}
+The simplicity of the calculation rests on \eqref{eq:implicit}: its derivative with respect to $F$ is $2(\phi F-y^t)=2r$. Implicitly differentiating \eqref{eq:implicit} with respect to $y^t$ and $y^i$, respectively, at fixed base point gives
+\[
+ 2r\by_t F=2F,\qquad 2r\by_i F=2y_i.
+\]
+Hence
 \begin{equation}\label{eq:vertical}
  \by_t F=\frac Fr,\qquad \by_i F=\frac{y_i}{r}.
 \end{equation}
@@ -81,7 +89,7 @@ Let $g_{\mu\nu}=\tfrac12\by_\mu\by_\nu F^2$. Consider the vectors
 \[
  V_i=\partial_i-\frac{y_i}{F}\partial_t.
 \]
-By \eqref{eq:vertical}, $V_i^\mu\by_\mu F=0$. Differentiating the first identity in \eqref{eq:implicit} twice vertically and contracting with $V_i,V_j$ gives
+By \eqref{eq:vertical}, $V_i^\mu\by_\mu F=0$. Differentiating the implicit equation \eqref{eq:implicit} twice with respect to the fiber coordinates and contracting with $V_i,V_j$, all terms containing a first derivative of $F$ vanish because $V_i^\mu\by_\mu F=0$. The remaining terms give
 \[
  r\,V_i^\mu V_j^\nu\by_\mu\by_\nu F=h_{ij},
  \qquad g(V_i,V_j)=\frac Fr h_{ij}.
@@ -95,7 +103,11 @@ As $F,r>0$, this proves the claimed nondegeneracy and signature.
 \subsection{Geodesic spray}
 Following \cite[Eq.~(1.15)]{H}, we use the convention $\ddot x^\mu+G^\mu=0$. Along an affinely parametrized geodesic of $L=F^2$, the energy $y^\mu\by_\mu L-L=L$ is conserved, so $F$ is constant. Since $t$ is cyclic, the Euler--Lagrange equations also conserve $\by_t L=2F^2/r$, and hence $r$ is constant.
 
-For the transverse coordinates, equations \eqref{eq:implicit} and \eqref{eq:vertical} give
+For the transverse coordinates, the vertical derivative of $L=F^2$ follows directly from \eqref{eq:vertical}. To find its base derivative, implicitly differentiate \eqref{eq:implicit} with respect to $x^i$ at fixed fiber coordinates:
+\begin{equation}\label{eq:baseF}
+ 2r\partial_i F=\partial_i h_{jk}y^jy^k-F^2\phi_i.
+\end{equation}
+Using $\by_i L=2F\by_i F$ and $\partial_i L=2F\partial_i F$ in \eqref{eq:vertical} and \eqref{eq:baseF} gives
 \[
  \by_i L=\frac{2F}{r}h_{ij}y^j,\qquad
  \partial_i L=\frac Fr\bigl(\partial_i h_{jk}y^jy^k-F^2\phi_i\bigr).
@@ -108,7 +120,7 @@ where $\tau$ is the affine parameter. Equivalently, if $\Gamma^i_{jk}$ are the C
 \[
  \ddot x^i+\Gamma^i_{jk}y^jy^k=-\frac12F^2\phi^i.
 \]
-Differentiating $y^t=\phi F-r$ along the geodesic gives $\ddot t=Fb$. The spray coefficients are therefore
+Rearranging \eqref{eq:r} as $y^t=\phi F-r$ and differentiating along the geodesic, where $F$ and $r$ are constant, gives $\ddot t=F\phi_i y^i=Fb$. The spray coefficients are therefore
 \begin{equation}\label{eq:spray}
  G^t=-Fb,\qquad G^i=\Gamma^i_{jk}y^jy^k+\frac12F^2\phi^i.
 \end{equation}
@@ -118,7 +130,7 @@ Write $G^\mu=G_0^\mu+\Delta G^\mu$, where $G_0$ is the Levi-Civita spray of $dt^
 \end{equation}
 
 \subsection{Vertical derivatives}
-Put $A^\mu{}_{\nu}=\tfrac12\by_\nu \Delta G^\mu$, the difference of the nonlinear connection coefficients. Using \eqref{eq:vertical}, we obtain
+Put $A^\mu{}_{\nu}=\tfrac12\by_\nu \Delta G^\mu$, the difference of the nonlinear connection coefficients. Differentiating \eqref{eq:deltaG} vertically and using \eqref{eq:vertical} (the first implicit derivatives of \eqref{eq:implicit}), we obtain
 \[
  \begin{aligned}
  A^t{}_t&=-\frac{Fb}{2r},&
@@ -143,7 +155,7 @@ The terms containing $b^2$ cancel, leaving
 \end{equation}
 
 \subsection{Base derivatives}
-At an arbitrary base point, choose normal coordinates for $h$, so that $\partial_k h_{ij}=0$ and $\Gamma^i_{jk}=0$ there. Differentiating \eqref{eq:implicit} with respect to $x^i$ at this point gives
+At an arbitrary base point, choose normal coordinates for $h$, so that $\partial_k h_{ij}=0$ and $\Gamma^i_{jk}=0$ there. The implicit base derivative \eqref{eq:baseF}, obtained by differentiating \eqref{eq:implicit} at fixed fiber coordinates, now reduces to
 \[
  \partial_i F=-\frac{F^2}{2r}\phi_i.
 \]
