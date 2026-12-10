@@ -1,0 +1,3 @@
+# 10 December 2026 — Cosmological closed-form search
+
+Added [convergent recursive quadratures and closed-form obstructions](FINSler-RICCI-SCHUR-CLOSED-FORM-SEARCH.md). All normalized momentum coefficients obey linear time ODEs with explicit quadratures; earlier Banach existence proves convergence. Rational profiles with smooth poles and stable degrees cannot realize nonconstant lambda; temporal Randers ansatz excluded by symbolic elimination. No elementary variable-lambda expression found. Actually ran core SymPy checks and a finite fixed-shape radical search; core audit retained. No new numerical integration, Lean check, PW or light-cone extension. Next: search more general algebraic profiles or a summation transformation.
