@@ -1,0 +1,3 @@
+# 10 December 2026 — Critical Randers navigation
+
+Added [the navigation and rescaled geometry note](FINSler-RICCI-SCHUR-CRITICAL-NAVIGATION.md). Standard nondegenerate Zermelo data do not exist at unit Randers norm; the exact navigation relation is parabolic. The conformal background is a spacelike radial cone, and the rescaled unit one-form is hypersurface orthogonal and Born-rigid but not Killing or geodesic. Direct algebra and conformal connection/Ricci identities only; no new symbolic scripts or Lean checks executed. The Einstein example and full-slit open problem are unchanged. Next: explore whether the parabolic structure yields more general examples or constraints on the PW equation.
