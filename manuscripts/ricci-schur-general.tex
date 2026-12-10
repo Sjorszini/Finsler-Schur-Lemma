@@ -112,13 +112,13 @@ Differentiating $y^t=\phi F-r$ along the geodesic gives $\ddot t=Fb$. The spray 
 \begin{equation}\label{eq:spray}
  G^t=-Fb,\qquad G^i=\Gamma^i_{jk}y^jy^k+\frac12F^2\phi^i.
 \end{equation}
-Write $G^\mu=G_0^\mu+T^\mu$, where $G_0$ is the Levi-Civita spray of $dt^2+h$. Then
-\begin{equation}\label{eq:T}
- T^t=-Fb,\qquad T^i=\frac12F^2\phi^i.
+Write $G^\mu=G_0^\mu+\Delta G^\mu$, where $G_0$ is the Levi-Civita spray of $dt^2+h$. Then
+\begin{equation}\label{eq:deltaG}
+ \Delta G^t=-Fb,\qquad \Delta G^i=\frac12F^2\phi^i.
 \end{equation}
 
 \subsection{Vertical derivatives}
-Put $A^\mu{}_{\nu}=\tfrac12\by_\nu T^\mu$, the difference of the nonlinear connection coefficients. Using \eqref{eq:vertical}, we obtain
+Put $A^\mu{}_{\nu}=\tfrac12\by_\nu \Delta G^\mu$, the difference of the nonlinear connection coefficients. Using \eqref{eq:vertical}, we obtain
 \[
  \begin{aligned}
  A^t{}_t&=-\frac{Fb}{2r},&
@@ -147,9 +147,9 @@ At an arbitrary base point, choose normal coordinates for $h$, so that $\partial
 \[
  \partial_i F=-\frac{F^2}{2r}\phi_i.
 \]
-Since $T^\mu$ is independent of $t$, equation \eqref{eq:T} yields
+Since $\Delta G^\mu$ is independent of $t$, equation \eqref{eq:deltaG} yields
 \begin{align}
- \partial_\mu T^\mu
+ \partial_\mu \Delta G^\mu
  &=\frac12\partial_i(F^2\phi^i)
  =F\phi^i\partial_i F+\frac12F^2\partial_i\phi^i\notag\\
  &=-\frac{F^3}{2r}\phi_i\phi^i+\frac12F^2\Delta_h\phi.\label{eq:div}
@@ -161,9 +161,9 @@ Following \cite[Eqs.~(2.14), (2.32), (2.34)]{H}, the nonlinear connection coeffi
  \Ric=\partial_\mu G^\mu-y^\nu\partial_\nu N^\mu{}_{\mu}
  +G^\nu\by_\nu N^\mu{}_{\mu}-N^\mu{}_{\nu}N^\nu{}_{\mu}.
 \end{equation}
-By \eqref{eq:trace}, $\by_\mu T^\mu=0$ identically, so the trace of the nonlinear connection is unchanged from the background spray. In the chosen normal coordinates, $G_0$ and its vertical derivatives vanish at the base point. Subtracting the Ricci scalar $\Ric_0$ of $G_0$ from \eqref{eq:ricformula} therefore gives
+By \eqref{eq:trace}, $\by_\mu \Delta G^\mu=0$ identically, so the trace of the nonlinear connection is unchanged from the background spray. In the chosen normal coordinates, $G_0$ and its vertical derivatives vanish at the base point. Subtracting the Ricci scalar $\Ric_0$ of $G_0$ from \eqref{eq:ricformula} therefore gives
 \begin{align*}
- \Ric-\Ric_0&=\partial_\mu T^\mu-\tr(A^2)\\
+ \Ric-\Ric_0&=\partial_\mu \Delta G^\mu-\tr(A^2)\\
  &=-\frac{F^3}{2r}\phi_i\phi^i+\frac12F^2\Delta_h\phi
  +\frac{F^3}{2r}\phi_i\phi^i\\
  &=\frac12F^2\Delta_h\phi,

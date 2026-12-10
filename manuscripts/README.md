@@ -20,3 +20,8 @@ The PDF was available in the local analysis container but could not be transferr
 
 Convention update: the manuscript now follows Heefer's thesis equations (1.15), (2.14), (2.32), (2.34), with $\ddot x^\mu+G^\mu=0$, $N^\mu{}_\nu=\tfrac12\bar\partial_\nu G^\mu$, $G=G_0+T$, and $A^\mu{}_\nu=\tfrac12\bar\partial_\nu T^\mu$. The curvature identity and Einstein coefficient are unchanged.
 Current source blob `4e0f6f6c12832148c0febed5863f1cb057f65ac3` matches the locally compiled revised four-page PDF. The PDF has not been uploaded to GitHub. Prior half-spray source remains in Git history.
+
+## Spray-difference notation revision
+
+Current notation: $G^\mu=G_0^\mu+\Delta G^\mu$, with $A^\mu{}_\nu=\tfrac12\bar\partial_\nu\Delta G^\mu$. This supersedes the earlier $T^\mu$ notation; Heefer's full-spray convention is unchanged.
+Source blob `73d258176eb49e54f8149db81c2e276561fea01e` matches the locally compiled four-page PDF; PDF not uploaded to GitHub.
