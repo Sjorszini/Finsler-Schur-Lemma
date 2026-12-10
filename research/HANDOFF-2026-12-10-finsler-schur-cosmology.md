@@ -1,0 +1,3 @@
+# 10 December 2026 — Cosmological Ricci–Schur
+
+Added [cosmological analysis](FINSler-RICCI-SCHUR-COSMOLOGY.md) and an executed SymPy series audit. Analytic local isotropic Lorentzian solutions near comoving directions have accelerated power-law osculating scale and positive inverse-square proper-time Einstein coefficient. The earlier 4D null-jet theorem implies that an exactly homogeneous/isotropic geometry with a regular null cone cannot have variable lambda. Not a complete causal cosmology; no PW, matter, photon or observation fit. No Lean check. Next investigate anisotropic first null jets or physically meaningful singular cones.
