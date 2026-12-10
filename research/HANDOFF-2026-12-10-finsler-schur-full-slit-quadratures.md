@@ -1,0 +1,3 @@
+# 10 December 2026 — Explicit quadratures for the nonlinear full-slit metric
+
+Added [exact quadrature representation](FINSler-RICCI-SCHUR-FULL-SLIT-QUADRATURES.md): first angular coefficient from radial Jacobi ODE, explicit 0F1 special function for lambda=|x|², two scalar integrals per further coefficient. Prior analytic existence ensures convergence and full-slit positivity; not a linearized solution. Actually executed symbolic first-axis and j=2 checks, general-j factorization, b2 quadrature, and restricted closed-form ansatz eliminations. No finite elementary complete expression found, no Lean or human review. Next: seek a more elementary finite expression only if productive; otherwise present the exact convergent counterexample and analytic proof concisely.
