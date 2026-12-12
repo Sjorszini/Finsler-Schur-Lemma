@@ -1,0 +1,318 @@
+\documentclass[11pt]{amsart}
+\usepackage[a4paper,margin=0.92in]{geometry}
+\usepackage{amsmath,amssymb}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\J}{\mathcal J}
+\title[Scalar recursion for a Ricci--Schur counterexample]{A regular Finsler Ricci--Schur counterexample\\A detailed geometric and elementary proof}
+\date{}
+\begin{document}
+\maketitle
+\begin{theorem}
+There exists a reversible real analytic Finsler metric on a ball in $\mathbb R^3$,
+strongly convex on the entire slit tangent bundle, satisfying
+$\Ric=|x|^2 L$, where $L=F^2$.
+\end{theorem}
+This exposition follows the repository's preferred scalar-majorant proof,
+compared with its earlier polynomial and first-order proofs. All three construct
+the same normalized metric. The newer argument is particularly suitable for a
+geometer because the spray follows from conservation of speed and angular
+momentum. The only convergence argument is a comparison of Taylor coefficients
+with an explicitly convergent one-variable series.
+
+The main steps are to compute the geometric equation, rewrite it as three
+integral updates, and bound every coefficient of these updates. The scalar
+recursion in the next section gives a convenient specification of the answer.
+One can first read the geometric and integral sections and then return to that
+recursion. All norms and scalar products used in the coordinates below are
+Euclidean background quantities.
+
+This is a local construction in the base variable. Every nonzero velocity is
+included. A finite polynomial approximation does not itself solve the Einstein
+equation. The proof concerns the convergent infinite limit. Independent expert
+review remains pending.
+
+\section{The counterexample}
+Put $r=|y|$, $e=y/r$, $z=x\cdot e$, $X=x-ze$ and
+\[
+ w=|X|^2,\qquad s=z^2,\qquad u=w+s=|x|^2.
+\]
+Geometrically, $ze$ is the projection of $x$ onto the velocity line, and $X$
+is its perpendicular component. Thus $s,w$ are squared lengths, both at most
+$|x|^2$. They are unchanged under $y\mapsto cy$ for $c\ne0$. Radial velocities
+have $w=0$, perpendicular velocities have $s=0$. Neither type will be excluded.
+
+For any polynomial $H$ write $F=r\phi$, $\phi=1+wH$, and let $R(H)=\Ric_F/r^2$.
+This is analytic in $w,s$ near zero, as the formulas below show.
+The normalization $\phi(0,s)=1$ prescribes Euclidean lengths along radial
+velocities. It leaves the angular derivatives free, so it does not prescribe
+zero curvature. Notice that $\phi$ is the profile of $F$, whereas the squared
+metric has profile $\phi^2$.
+We order monomials by assigning $w$ weight two and $s$ weight one.
+For example $s$ has weight one, $w,s^2$ weight two, and $ws,s^3$ weight three.
+There are finitely many monomials of any given weight. This ordering is solely
+a way to arrange successive coefficient calculations.
+Give $w^is^j$ weight $2i+j$, and denote the weight-$m$ part of a series by
+$[\ ]_m$. Define the diagonal operator
+\[
+ \mathcal S(w^is^j)=\frac{w^is^j}{4(i+1)^2(j+1)(2j+3)}.
+\]
+Starting with $H_0=0$, successively append one weight at a time:
+\begin{equation}\label{scalar}
+ \boxed{\quad H_m=H_{m-1}+\mathcal S
+ [R(H_{m-1})-u(1+wH_{m-1})^2]_m,\qquad m\ge1.\quad}
+\end{equation}
+The counterexample is $F=r(1+w\lim_m H_m)$. Its first terms are
+\[
+ F=r\left(1-\frac{ws}{40}-\frac{29w^2}{960}
+                 +O((|w|+|s|)^3)\right).
+\]
+We prove below that the scalar recursion converges analytically. The auxiliary
+functions used in the proof are not needed in the definition \eqref{scalar}.
+
+\section{Conservation laws and curvature}
+Use the full-spray convention $\ddot\gamma^i+G^i=0$ and
+$N_i{}^j=\tfrac12\bar\partial_i G^j$, $g_{ij}=\tfrac12\bar\partial_i\bar\partial_j L$.
+Introduce
+\[
+ E=w\partial_w,\quad D=s\partial_s,\quad P=w\partial_s,\quad A=E-P,\quad C=sA,
+ \qquad h=(1+A)H=\phi_w-\phi_s.
+\]
+For analytic $H$, $F=r\phi$ is a regular norm on a sufficiently small common
+ball: at $x=0$ its fundamental tensor is Euclidean, so compactness of the unit
+sphere and continuity give strong convexity. Work first on $w,s>0$.
+By spherical symmetry and reversibility the spray has the form
+$G=2r^2(zae+BX)$. Along a geodesic, $\dot r=-2r^2za$,
+$\dot e=-2rBX$, $\dot w=4rzBw$ and $\dot s=2rz(1-2wB)$.
+Thus differentiation of a function of $w,s$ along the geodesic is
+$2rz\mathcal T$, with $\mathcal T=\partial_s+2BA$.
+Constancy of the speed gives $a\phi=\mathcal T\phi$.
+Indeed $0=\dot F=\dot r\phi+r\dot\phi
+=2r^2z(-a\phi+\mathcal T\phi)$, first on $z\ne0$.
+Here $\bar\partial F$ denotes the gradient in the velocity variables.
+For a constant skew matrix $\Omega$, rotation invariance says
+$F_x\cdot\Omega x+F_y\cdot\Omega y=0$. The length Euler--Lagrange equation
+along a constant-speed geodesic says $dF_y/d\tau=F_x$. Therefore
+$d(F_y\cdot\Omega x)/d\tau=0$. In dimension three these conservation laws
+are exactly conservation of $x\times F_y$.
+The rotational momentum $x\times\bar\partial F$ is conserved, and
+$\bar\partial F=\phi e-2zhX$, so its squared length is $wM^2$ with
+$M=\phi+2sh$. Hence $\mathcal T M=-BM$. Using $A\phi=wh$, $As=-w$, we obtain
+\begin{equation}\label{spray}
+ a\phi=PH+2wBh,\qquad B(\phi+2(s-w)h+4Ch)=-PH-2(1+D)h.
+\end{equation}
+The two denominators equal one at zero. Put $Z=(1+A)B-a$. Then
+\begin{equation}\label{ric}
+ \begin{split}
+ R={}&2(3+2D)Z+4a+4PB+4wB(B-Z)\\
+     &-2s[Z^2+2aZ+(B-Z-a)^2]+8BCZ.
+ \end{split}
+\end{equation}
+Here $BC$ means differentiation by $C$ followed by multiplication by $B$.
+For verification, in the orthonormal frame beginning with $e,X/\sqrt w$,
+$N/r$ has plane block and transverse entry
+\[
+ \begin{pmatrix}2za&\sqrt w[a-B+2s(a_s-a_w)]\\
+ 2\sqrt wB&z(B-a-2Z)\end{pmatrix},\qquad z(a-B).
+\]
+Indeed a vertical variation $v\perp e$ gives $r\,de=v$, $r\,dz=X\cdot v$,
+$r\,dX=-(X\cdot v)e-zv$; the first column follows by homogeneity.
+Consequently $\tr N=2rz(a-Z)$ and $\operatorname{div}_xG/r^2=2a+4Da+4(Z+a+PB)$.
+The geodesic derivative of the trace divided by $r^2$ is
+$2(1-2wB-2sa)(a-Z)+4(D+2BC)(a-Z)$, since $\dot z=r(1-2wB)$.
+The trace of the square divided by $r^2$ is
+$4sa^2+4wB(a-B)-8BCa+s(B-a-2Z)^2+s(a-B)^2$.
+Substitution in $\Ric=\operatorname{div}_xG-\frac{d}{d\tau}\tr N-\tr(N^2)$
+gives \eqref{ric}. All derivatives of $a$ cancel. The formulas have no
+singularities at the exceptional directions near the origin.
+
+\section{An elementary integral iteration}
+Define the three polynomial-preserving integral operators
+\[
+ \J b=\int_0^1 b(tw,s+(1-t)w)\,dt,\quad
+ I_1b=\int_0^1 b(w,ts)\,dt,\quad I_3b=\int_0^1 t^2 b(w,t^2s)\,dt.
+\]
+They invert $1+A$, $1+D$ and $3+2D$, respectively.
+Here is a direct verification. For $\mathcal J$, use $u=w+s$ and
+$\widetilde b(w,u)=b(w,u-w)$. In these coordinates $A=w\partial_w$ at fixed
+$u$, and $\mathcal J b=\int_0^1\widetilde b(tw,u)\,dt$.
+Applying $1+w\partial_w$ gives the integral of
+$\partial_t[t\widetilde b(tw,u)]$, namely $\widetilde b(w,u)$.
+For the other two operators, the monomial $w^is^j$ is multiplied by
+$1/(j+1)$ and $1/(2j+3)$ respectively. This verifies the inverse identities
+and also shows that the integrals take polynomials to polynomials. Starting with $U=V=a=0$, set
+\[
+ h=I_1U,\qquad Z=I_3V,\qquad H=\J h,\qquad B=\J(Z+a),\qquad \phi=1+wH,
+\]
+and compute the following three updates in order, then repeat:
+\begin{equation}\label{step}
+ \begin{aligned}
+ a_+&=PH+2wBh-wHa,\\
+ V_+&=\tfrac12 u\phi^2-2a_+-2PB-2wB(B-Z)
+       +s[Z^2+2aZ+(B-Z-a)^2]-4BCZ,\\
+ U_+&=-\tfrac12[\J(I_3 V_++a_+)+PH+B(wH+2(s-w)h+4Ch)].
+ \end{aligned}
+\end{equation}
+The old $U,V,a$ determine $h,Z,H,B,\phi$. Compute the first new value $a_+$,
+then the second using that value, then the third using both new values.
+All unmarked symbols on the right still refer to the old triple. This convention
+is essential. At equality of old and new values, the first line says
+$a\phi=PH+2wBh$, the second says $R=u\phi^2$, and the third says the
+second spray equation, because $B=\mathcal J(Z+a)$.
+At a fixed point these are exactly \eqref{spray} and $R=u\phi^2$, since
+$U=(1+D)h$, $V=(3+2D)Z$.
+The three integrals never lower weight: in $\J$ each replacement of an $s$
+by a $w$ raises weight. The operators $P,C$ strictly raise weight. Each term
+in the updates that depends on old data therefore raises weight at least one,
+including the terms using $a_+,V_+$ already computed on earlier lines.
+The first iterate has positive weight. To make the induction explicit, suppose
+two inputs agree below weight $m$. In their difference, a product can be expanded
+as a sum of products containing one difference factor. All other factors have
+nonnegative weights. Every dependence on that difference gains at least one
+weight, so the outputs agree below $m+1$. Applied to consecutive iterates, this
+shows that each coefficient stops changing after finitely many steps.
+It does not yet prove convergence. A list of stabilized coefficients could grow
+factorially. The next estimates rule this out.
+
+\section{Convergence by a one-variable comparison}
+The only issue is the size of the stabilized coefficients. Rescale $w=\epsilon v$
+with $\epsilon=1/16$, and put $q=v+s$, $\kappa=\epsilon/(1-\epsilon)=1/15$.
+For a series $b(v,s)$ and a nonnegative one-variable series $Y(q)$ write
+$b\preceq Y$ if the absolute value of each coefficient of $b$ is at most
+its counterpart in $Y(v+s)$. The symbol $\preceq$ compares coefficients, rather than pointwise function values.
+If $Y(q)=\sum y_m q^m$, it means
+$|b_{ij}|\le y_{i+j}\binom{i+j}{i}$. For example, $b\preceq1+2q+3q^2$
+bounds the coefficients of $v,s$ by $2$, those of $v^2,s^2$ by $3$, and that
+of $vs$ by $6$. The parameter $q$ is only a single-variable placeholder until
+we substitute $q=v+s$.
+
+For multiplication, the coefficient of a product is a sum of products of
+coefficients. The triangle inequality bounds its absolute value by the sum of
+the absolute products. This proves that products and sums are bounded by
+multiplying and adding the nonnegative comparison series. Differentiation
+also preserves coefficient inequalities, but it can enlarge coefficients.
+The integral identities below are what compensate for this enlargement. No weighted norm is needed.
+
+Suppose $b\preceq Y$. All three integrals preserve positivity of coefficients,
+and in rescaled variables
+\[
+ \J Y(q)=\int_0^1 Y(s+[\epsilon+(1-\epsilon)t]v)\,dt\preceq Y(q).
+\]
+Since $P=\epsilon v\partial_s$, integrating the derivative gives
+\[
+ P\J Y(q)=\kappa[Y(q)-Y(s+\epsilon v)]\preceq\kappa Y(q).
+\]
+Also $I_k b\preceq Y$ for $k=1,3$, and $I_3Y\preceq I_1Y$ by their monomial
+multipliers $1/(2j+3)$ and $1/(j+1)$. Now $C=sE-\epsilon vD$, and
+\[
+ sE I_1Y(q)=v[Y(q)-Y(v)],\qquad
+ \epsilon vD I_1Y(q)=\epsilon v[Y(q)-I_1Y(q)].
+\]
+Both right sides have nonnegative coefficients. Applying the same bounds to
+$I_3$, and using $v\preceq q$, proves the four comparison rules
+\begin{equation}\label{comparison}
+ \boxed{\J b\preceq Y,\quad P\J b\preceq\kappa Y,\quad
+ I_k b\preceq Y,\quad CI_k b\preceq 2qY\quad(k=1,3).}
+\end{equation}
+The difference $Y(v+s)-Y(s+\epsilon v)$ has nonnegative coefficients because
+$0<\epsilon<1$. Likewise the other differences in the displayed identities
+have nonnegative coefficients. For $I_3$, its multipliers are no larger than
+those of $I_1$, even after the indicated derivatives. For $C=sE-\epsilon vD$
+we bound the absolute coefficients by the sum of the two terms. Each is bounded
+by $qY$, since $v\preceq q$ and $\epsilon\le1$. This gives the factor two.
+The identities apply to signed inputs $b$ by first taking coefficientwise
+absolute values. This proves all four comparison rules.
+
+If $U,V,a\preceq Y$, then $h,Z,H\preceq Y$, $B\preceq2Y$,
+$PH\preceq\kappa Y$, $PB\preceq2\kappa Y$, $Ch,CZ\preceq2qY$, and
+$\phi\preceq1+qY$. The absolute coefficients of $w,s,u,s-w$ are dominated
+by those of $q$. Applying these inequalities successively to \eqref{step}
+ gives
+\[
+ \begin{aligned}
+ a_+&\preceq\kappa Y+5qY^2,\\
+ V_+&\preceq6\kappa Y+\tfrac12 q(1+qY)^2+57qY^2,\\
+ U_+&\preceq4\kappa Y+\tfrac14 q(1+qY)^2+42qY^2.
+ \end{aligned}
+\]
+For instance, in the second line the four quadratic contributions have
+bounds $10,12,19,16$ times $qY^2$ (the first comes from $2a_+$;
+$2PB$ contributes only to the linear bound). In the third line the final
+product costs at most $22qY^2$ before division by two.
+Since $6\kappa<1/2$, all three updates are dominated by
+\[
+ \tfrac12 Y+\tfrac12 q(1+qY)^2+60qY^2.
+\]
+We want a positive series $Y$ for which this common bound is at most $Y$.
+It suffices to solve
+$Y=q(1+qY)^2+120qY^2$. This is a quadratic equation in $Y$,
+\[
+ q(q^2+120)Y^2+(2q^2-1)Y+q=0.
+\]
+The quadratic formula has a branch with zero constant term. Rationalizing its
+numerator removes the apparent division by $q$. Thus choose
+\[
+ \boxed{\quad Y(q)=\frac{2q}{1-2q^2+\sqrt{1-484q^2}}.\quad}
+\]
+It satisfies $Y=q(1+qY)^2+120qY^2$ and has nonnegative coefficients:
+starting from its zero constant coefficient, the latter equation determines
+successive coefficients using only earlier ones and nonnegative operations.
+The common bound for the updates is now exactly $Y$. The square root is its branch with value one at zero. Its binomial series
+converges when $|q|<1/22$. For instance on $|q|<1/100$ the denominator is
+nonzero by continuity or the elementary bound on the same binomial series.
+Hence $Y$ is an ordinary convergent Taylor series on a fixed neighborhood.
+The equation determines its coefficients successively because every term on
+the right has a factor $q$; all are nonnegative. It begins
+$Y=q+122q^3+\cdots$.
+
+The zero triple is dominated by $Y$. If an iterate is dominated by $Y$, the
+estimates above bound its successor by
+$Y/2+q(1+qY)^2/2+60qY^2=Y$. Induction therefore bounds every iterate by the
+same convergent series. Coefficient
+stabilization proves that the three limit series converge absolutely when
+$|v|+|s|$ is sufficiently small. More explicitly, on $|v|+|s|=q_0$ within the convergence radius, absolute sums
+are bounded by $Y(q_0)$. A tail of weight at least $m$ has ordinary degree at
+least $m/2$. Its absolute sum is therefore bounded by the corresponding tail
+of $Y$. Stabilization consequently gives uniform convergence on a smaller
+closed neighborhood. For derivatives, choose $q_0<q_1$ both within the radius.
+Any fixed power of the indices introduced by differentiation is absorbed by
+$(q_0/q_1)^{i+j}$, since $n^k(q_0/q_1)^n$ is bounded. This proves convergence
+of every differentiated series on smaller neighborhoods. The limits of the
+integral outputs also converge by \eqref{comparison}; all fixed point
+identities hold as analytic identities, not merely finite Taylor identities.
+Thus $R=u\phi^2$ exactly. Since $0\le w,s\le|x|^2$ for every $y\ne0$, one
+common small ball suffices. To spell out the last geometric step, $w,s$ are analytic functions of $(x,y)$
+whenever $y\ne0$. At $x=0$, $F^2=|y|^2$ and the fundamental tensor is the
+identity for every unit velocity. By continuity and compactness of the unit
+sphere, one smaller base ball gives $\|g-I\|<1/2$ simultaneously for every unit
+velocity. Zero-homogeneity of $g$ extends this bound to every nonzero velocity.
+Thus its eigenvalues are positive. Positivity of $F$ also follows from
+$\phi$ being close to one. Reversal of $y$ leaves $w,s,r$ unchanged. This proves
+all claimed regularity properties, including the radial and orthogonal
+velocities that were temporarily omitted in the moving-frame calculation.
+
+\section{Why the single scalar recursion works}
+Finally, the weight-preserving part of the dependence of \eqref{spray}--\eqref{ric}
+on $H$ is particularly simple: omit terms with an explicit $w,s,P,sE$ shift.
+Then $\phi$ and the factor of $B$ in \eqref{spray} reduce to one, $a$ to zero,
+$B$ to $-2(1+D)(1+E)H$ and $Z$ to $(1+E)B$. Hence the weight-preserving part
+of $R$ is $-4(1+E)^2(1+D)(3+2D)H=-\mathcal S^{-1}H$.
+Every other term, including the $H$-dependent part of the source, strictly
+raises input weight. In the analytic solution just constructed $H$ has
+zero constant coefficient. Its weight-$m$ coefficient is therefore uniquely
+determined by the lower weights, precisely by \eqref{scalar}. Induction
+identifies every $H_m$ with the weight truncation of the analytic solution.
+The scalar recursion converges to that solution, proving the theorem.
+\hfill$\square$
+
+\medskip\noindent\textit{Status.} This exposition is based on the preferred proof in
+\texttt{manuscripts/ricci-schur-scalar-majorant.tex}, repository snapshot
+\texttt{1004afd1}. The newer proofs construct the same normalized local metric.
+The alternative rational axial source in the repository also requires an
+infinite convergent construction and offers no shorter regularity proof. The constant $484$ is only a convenient overestimate.
+The comparison and curvature equations were checked using exact rational
+arithmetic through ordinary total degree twelve. No finite closed form or
+independent mathematical review is claimed.
+\end{document}
+
