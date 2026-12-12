@@ -1,5 +1,14 @@
 # Research handoff — start here
 
+## Current decision — 12 December 2026 (supersedes historical priorities below)
+
+Read the [frozen scalar-majorant proof](manuscripts/ricci-schur-scalar-majorant.tex), [research strategy](research/RESEARCH-STRATEGY-2026-12-12.md), [pre-submission audit](research/FINSler-RICCI-SCHUR-PUBLICATION-AUDIT.md), and [publication draft](manuscripts/ricci-schur-publication-draft.tex) first.
+
+The main candidate constructs a reversible analytic full-slit metric on a small ball in dimension three with Ric = |x|² F², by a scalar recursion and an elementary one-variable majorant. The fresh audit found no error in the frozen mathematical proof: exact checks through ordinary degree 12, direct full-coordinate checks at generic/radial/orthogonal/central directions, and arbitrary-jet agreement with Mo–Zhou's Ricci formula. These are not independent human review. The new manuscript source is a pre-submission editorial draft, not a compiled or submitted paper. Keep the frozen source unchanged.
+
+Do not resume routine closed-form scans or extension results. The final focused search produced the [closed-one-form rigidity result](research/FINSler-RICCI-SCHUR-CLOSED-ONE-FORM-RIGIDITY.md). Next steps: independent human audit of geometry and convergence, full literature-priority check (including the inaccessible 2026 almost Ricci soliton article noted in the audit), author approval of the paper. Keep the conic Randers paper separate.
+
+
 Last consolidated: 10 December 2026. Research snapshot before this handoff: `a8018f77dd0bc30a2a65ecc27cebbc437c10f537`.
 
 ## Current manuscript (author's latest decision)
