@@ -1,0 +1,479 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,lmodern,microtype,tikz,xcolor,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usetikzlibrary{arrows.meta,angles,quotes}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\pd}{\partial}
+\newcommand{\vd}{\bar\partial}
+\newcommand{\dx}{\operatorname{div}_x}
+\newcommand{\dy}{\operatorname{div}_y}
+\newcommand{\red}{\mathcal R}
+\newcommand{\op}{\mathcal D}
+\newcommand{\poly}{\mathcal N}
+\newcommand{\ang}{\mathsf A}
+\newcommand{\eps}{\varepsilon}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\allowdisplaybreaks[2]
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Finsler Ricci--Schur counterexample}\fancyhead[R]{\small Thesis notation}\fancyfoot[C]{\thepage}\setlength{\headheight}{14pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries The full-slit Finsler Ricci--Schur counterexample\par}
+\vspace{5pt}{\large An elementary proof in Heefer's notation\par}
+\vspace{5pt}{\small Based on repository commit \texttt{dcbe8561} and the conventions of the 2024 PhD thesis.}
+\end{center}
+\begin{theorem}\label{thm}
+There exists an open ball $M$ centered at the origin in $\RR^3$ and a reversible, real-analytic Finsler Lagrangian $L:TM_0\to\RR$ with positive definite fundamental tensor $g_{ij}=\frac12\vd_i\vd_j L$ such that
+\begin{equation}\label{goal}
+ \boxed{\Ric(x,y)=\lambda(x)L(x,y),\qquad \lambda(x)=|x|^2.}
+\end{equation}
+In particular, $R_{ij}=\lambda(x)g_{ij}$ with nonconstant $\lambda$, and $F=\sqrt L$ is a regular Finsler metric on the entire slit tangent bundle.
+\end{theorem}
+Here $R_{ij}=\tfrac12\vd_i\vd_j\Ric$ is the Finsler-Ricci tensor. The two forms of the Einstein equation are equivalent by vertical differentiation and Euler's theorem. With an alternative normalization $\Ric=(n-1)\kappa L$, we have $\kappa=|x|^2/2$.
+
+\textbf{Full slit} means that $\mathcal A=TM_0=\{(x,y)\in TM:y\ne0\}$, not merely a proper conic subbundle. In particular neither radial nor orthogonal velocities are removed. The construction is local in $x$ and does not assert completeness.
+
+\textbf{Idea.} Perturb the Euclidean Lagrangian using two rotational invariants. The Einstein equation becomes a power-series equation. A suitable ordering makes its leading part diagonal on monomials; the diagonal factors also control the differentiations of the nonlinear terms. Bounded partial sums prove convergence. No analytic PDE existence theorem or infinite-dimensional fixed point theorem is required.
+
+\textbf{Reading guide.} Sections 1--3 cover geometry; Sections 4--5 give the recursion and derivative count; Section 6 proves convergence using only estimates of real numbers; Section 7 checks the exact equation and regularity.
+
+\textbf{Notation and sources.} We follow S. Heefer, \href{https://sjorsheefer.com/PhDDissertation.pdf}{\emph{Finsler Geometry, Spacetime \& Gravity}} (2024), Sections 1.1--1.3 and 2.2--2.3. The construction is from \href{https://github.com/Sjorszini/Finsler-Schur-Lemma/blob/dcbe856116cc4766d7086fd7360d929e88d00076/manuscripts/ricci-schur-explained.tex}{\texttt{ricci-schur-explained.tex}}, with the calculations expanded and the spray convention converted. The auxiliary scalar variables are specific to this proof. Independent expert review remains pending.
+
+\section{Notation and the geometric ansatz}
+\subsection{Conventions from the thesis}
+In induced coordinates $(x^i,y^i)$ on $TM$, write
+\[
+ \pd_i=\frac{\pd}{\pd x^i},\qquad \vd_i=\frac{\pd}{\pd y^i},\qquad
+ g_{ij}=\tfrac12\vd_i\vd_j L,\qquad L=F^2=g_{ij}y^iy^j.
+\]
+Repeated coordinate indices are summed. The geodesic spray coefficients and canonical nonlinear connection are normalized as in equations (1.15), (2.32), (2.33) of the thesis:
+\begin{equation}\label{spraydef}
+ \ddot\gamma^i+G^i(\gamma,\dot\gamma)=0,\qquad
+ G^i=\tfrac12 g^{ij}(y^k\pd_k\vd_j L-\pd_j L),\qquad
+ N_i^j=\tfrac12\vd_i G^j.
+\end{equation}
+This $G^i$ is twice the spray coefficient in the convention $\ddot\gamma^i+2G^i_{\rm old}=0$. This factor of two is important in the Ricci calculation. We use the thesis's curvature sign and Ricci contraction:
+\begin{equation}\label{curvdef}
+ \delta_i=\pd_i-N_i^j\vd_j,\qquad
+ R^k{}_{ij}=\delta_iN_j^k-\delta_jN_i^k,\qquad
+ \Ric=R^i{}_{ij}y^j,\qquad R_{ij}=\tfrac12\vd_i\vd_j\Ric.
+\end{equation}
+All these formulas are for the unnormalized, two-homogeneous Finsler-Ricci scalar, not $\Ric/F^2$.
+
+\subsection{Two rotational invariants}
+Use the Euclidean background $a_{ij}=\delta_{ij}$ and $b_i=x_i=\delta_{ij}x^j$. As in $(\alpha,\beta)$-metric notation, let
+\[
+ \alpha=\sqrt{a_{ij}y^iy^j}=|y|,\qquad \beta=b_i y^i=x\cdot y.
+\]
+The dot and norm below are Euclidean, not those of the unknown Finsler tensor. Define
+\[
+ e=\frac y\alpha,\quad z=\frac\beta\alpha=x\cdot e,\quad X=x-ze,\quad
+ s=z^2,\quad w=|X|^2=|x|^2-z^2.
+\]
+Thus $X\perp e$ and $w+s=|x|^2$. The scalar $s$ measures the squared component of $x$ along $y$, and $w$ the squared component perpendicular to $y$.
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=1.0]
+\coordinate(O) at (0,0);\coordinate(Z) at (3.4,0);\coordinate(Q) at (3.4,1.65);
+\draw[gray!65,->] (-.15,0)--(5.1,0) node[right]{$e=y/\alpha$};
+\draw[very thick,blue!60!black,->] (O)--(Q) node[above left]{$x$};
+\draw[thick,->] (O)--(Z) node[midway,below]{$ze$ (length $\sqrt s$)};
+\draw[thick,->] (Z)--(Q) node[midway,right]{$X$ (length $\sqrt w$)};
+\draw (3.15,0)--(3.15,.25)--(3.4,.25);\fill (O) circle (1.2pt) node[below left]{$0$};
+\end{tikzpicture}
+\end{center}
+The picture shows $z>0$; the formulas allow either sign. Radial velocities have $w=0$, perpendicular velocities have $s=0$, and both vanish at $x=0$. Reversing $y$ changes the signs of $e,z$, but leaves $w,s$ unchanged.
+
+We seek a Lagrangian of the form
+\begin{equation}\label{ansatz}
+ L(x,y)=\alpha^2 f(w,s),\qquad f(w,s)=1+wH(w,s).
+\end{equation}
+Here $H$ will be analytic at $(0,0)$ in two independent real variables. Geometric values have $w,s\ge0$, but constructing $H$ on an open rectangle gives regularity even at the axes. This ansatz is two-homogeneous and reversible by construction. Also $f(0,s)=1$: radial velocities have Euclidean length. This does not make the entire metric Euclidean, because its vertical derivatives may still be non-Euclidean. At $x=0$, $L(0,y)=\alpha^2$ for all $y\ne0$.
+
+\section{The fundamental tensor and the spray}
+We identify covectors and vectors using the background Euclidean metric solely for the calculations. Subscripts $w,s$ on scalar functions denote partial derivatives in those independent variables. For a variation $v$ of $y$, use $d_y h[v]=v^i\vd_i h$.
+\subsection{Vertical differentiation}
+If $v\perp e$, then at fixed $x$,
+\begin{align*}
+ d_y\alpha[v]&=0,& d_ye[v]&=v/\alpha,\\
+ d_yz[v]&=X\cdot v/\alpha,& d_yX[v]&=-\big((X\cdot v)e+zv\big)/\alpha,\\
+ d_ys[v]&=2z(X\cdot v)/\alpha,& d_yw[v]&=-d_ys[v].
+\end{align*}
+The last identity follows from $w+s=|x|^2$. Put $\ell=f_s-f_w$. In transverse variations $d_yf=\ell\,d_ys$. The vertical gradient is therefore
+\begin{equation}\label{grad}
+ \vd_i L=2\alpha(fe_i+z\ell X_i).
+\end{equation}
+Indeed, the radial component follows from homogeneity, and pairing the transverse component with $v$ gives $\alpha^2\ell\,d_ys[v]$.
+
+For $w>0$ take the orthonormal frame $e,u=X/\sqrt w,n$, where $n$ is perpendicular to both. Differentiating \eqref{grad} gives the matrix of $g$ in this frame:
+\begin{equation}\label{tensor}
+ [g]=\begin{pmatrix} f&z\sqrt w\ell&0\\ z\sqrt w\ell&T&0\\0&0&f-s\ell\end{pmatrix},\qquad
+ T=f+(w-s)\ell+2ws(\ell_s-\ell_w).
+\end{equation}
+Here are the three columns. By homogeneity, half the derivative of \eqref{grad} along $e$ is $fe+z\ell X$. For the $u$ direction we have $X\cdot u=\sqrt w$, and the product rule gives
+\begin{align*}
+ \alpha d_y(fe)[u]&=2z\sqrt w\ell e+fu,\\
+ \alpha d_y(z\ell X)[u]&=w\ell u+2sw(\ell_s-\ell_w)u-z\sqrt w\ell e-s\ell u.
+\end{align*}
+Adding these gives the second column. For $n$, $X\cdot n=0$ implies $d_yz[n]=d_ys[n]=d_yw[n]=0$, so $\alpha d_yX[n]=-zn$ and the third column is $(f-s\ell)n$. Define the determinant of the upper block by
+\[
+ \Delta=fT-ws\ell^2.
+\]
+For $f=1$, the Euclidean profile, $\ell=0$ and $T=\Delta=1$.
+
+\subsection{Solving the spray equation}
+At fixed $y$, $\pd_i z=e_i$ and $\pd_i w=2X_i$. Hence
+\[
+ \pd_i L=2\alpha^2(zf_s e_i+f_w X_i),\qquad y^k\pd_k L=2\alpha^3zf_s.
+\]
+The right side of the equation $2g_{ij}G^j=y^k\pd_k\vd_i L-\pd_i L$ is $\vd_i(y^k\pd_k L)-2\pd_i L$. In the radial direction its value is $6\alpha^2zf_s-4\alpha^2zf_s=2\alpha^2zf_s$. In the transverse direction the product rule gives $(2f_s+4s\ell_s-4f_w)\alpha^2 X_i$. Consequently,
+\[
+ 2g_{ij}G^j=\alpha^2\{2zf_s e_i+(2f_s-4f_w+4s\ell_s)X_i\}.
+\]
+The right side lies in the plane spanned by $e,X$. Write the spray as
+\begin{equation}\label{Gpq}
+ G^i=\alpha^2(zp\,e^i+qX^i),
+\end{equation}
+where $p,q$ depend on $w,s$ alone. The plane equations from \eqref{tensor} are
+\[
+ fp+w\ell q=f_s,\qquad s\ell p+Tq=f_s-2f_w+2s\ell_s.
+\]
+They follow by comparing the $e,u$ components and dividing by $2z$ and $2\sqrt w$ wherever nonzero; the resulting rational formulas extend to the axes. Eliminating $p$ gives
+\begin{equation}\label{pq}
+ q=\frac{f(f_s-2f_w+2s\ell_s)-s\ell f_s}{\Delta},\qquad
+ p=\frac{f_s-w\ell q}{f}.
+\end{equation}
+No division by $w$ or $s$ occurs. Near the Euclidean profile the denominators are nonzero and $p=q=0$ at the Euclidean profile. Both coefficients are twice the corresponding coefficients of the previous spray convention.
+
+\section{The Finsler-Ricci scalar}
+\subsection{Deriving the trace formula in thesis conventions}
+Starting with \eqref{curvdef}, expand $\delta_i$:
+\[
+ \Ric=y^j(\pd_iN_j^i-\pd_jN_i^i-N_i^k\vd_k N_j^i+N_j^k\vd_k N_i^i).
+\]
+Since $G^i$ is two-homogeneous, $y^jN_j^i=G^i$. Also $y^j\vd_kN_j^i=\vd_kG^i-N_k^i=N_k^i$. Inserting these identities and $N_i^j=\tfrac12\vd_i G^j$ gives
+\begin{equation}\label{riccoord}
+ \boxed{\Ric=\pd_iG^i-\tfrac12 y^j\pd_j\vd_iG^i
+  +\tfrac12G^j\vd_j\vd_iG^i-\tfrac14(\vd_iG^j)(\vd_jG^i).}
+\end{equation}
+This is the same Ricci scalar as in the repository; the factors are different because $G^i$ has doubled. For brevity in the Euclidean calculation write $\dx G=\pd_iG^i$, $\dy G=\vd_iG^i$, and $(G_y)^i{}_j=\vd_jG^i$. The last contraction is $\tr(G_y^2)$, not the sum of squares of the entries. Thus \eqref{riccoord} becomes
+\begin{equation}\label{ricdiv}
+ \Ric=\dx G-\tfrac12 y^j\pd_j(\dy G)+\tfrac12G^j\vd_j(\dy G)-\tfrac14\tr(G_y^2).
+\end{equation}
+
+\subsection{The vertical Jacobian}
+Temporarily use $w,z$ as independent variables, put $A=zp$, and introduce the auxiliary derivative
+\[
+ \ang=\pd_z-2z\pd_w.
+\]
+This is not the horizontal derivative $\delta_i$. It differentiates along the constraint $w+z^2=|x|^2$ at fixed $x$. For $h=h(w,s)$,
+\[
+ \ang h=2z(h_s-h_w),\qquad \ang A=p+2s(p_s-p_w).
+\]
+The radial column of $G_y/\alpha$ is $2(Ae+qX)$ by two-homogeneity of $G$. For $v\perp e$, the product rule gives
+\[
+ \frac{d_yG[v]}\alpha=(X\cdot v)(\ang A-q)e+(A-zq)v+(X\cdot v)\ang q\,X.
+\]
+In the frame from Section 2 this yields
+\begin{equation}\label{jac}
+ \frac{G_y}{\alpha}=\begin{pmatrix}
+ 2A&\sqrt w(\ang A-q)&0\\
+ 2\sqrt w q&A-zq+w\ang q&0\\
+ 0&0&A-zq
+ \end{pmatrix}.
+\end{equation}
+Taking the trace gives $\dy G=\alpha zJ$, with
+\begin{equation}\label{J} J=4p-2q+2w(q_s-q_w).\end{equation}
+
+\subsection{The base derivatives and the quadratic terms}
+At fixed $y$, $e,\alpha$ are constant and $X$ is the orthogonal projection of $x$ onto a two-plane. Its divergence is two. Therefore
+\begin{align*}
+ \dx(zpe)&=p+2sp_s, &\dx(qX)&=2q+2wq_w,\\
+ \frac{\dx G}{\alpha^2}&=p+2sp_s+2q+2wq_w.
+\end{align*}
+Moving in the base direction $y$ changes $z$ with speed $\alpha$ and keeps $w$ fixed. Consequently
+\[
+ \frac{y^j\pd_j(\dy G)}{\alpha^2}=J+2sJ_s.
+\]
+For the scalar $\alpha zJ$, its radial vertical derivative is $zJ$, and its derivative in a transverse direction $v$ is $(X\cdot v)\{J+2s(J_s-J_w)\}$. Pair with $G/\alpha^2=zp e+qX$ to find
+\[
+ \frac{G^j\vd_j(\dy G)}{\alpha^2}=spJ+wq\{J+2s(J_s-J_w)\}.
+\]
+The trace of the square of a $2\times2$ matrix with diagonal $a,d$ and off-diagonal $b,c$ is $a^2+2bc+d^2$. Apply this to \eqref{jac} and add the third diagonal entry squared:
+\begin{align*}
+ \frac{\tr(G_y^2)}{\alpha^2}={}&4sp^2+4wq\{p+2s(p_s-p_w)-q\}\\
+ &+s\{p-q+2w(q_s-q_w)\}^2+s(p-q)^2.
+\end{align*}
+Define $\red(f)=\Ric/\alpha^2$ (an auxiliary scalar, not the nonlinear curvature tensor $R$). Substitution into \eqref{ricdiv} gives
+\begin{align}
+ \red(f)={}&p+2sp_s+2q+2wq_w-\tfrac12(J+2sJ_s)\notag\\
+ &+\tfrac12spJ+\tfrac12wq\{J+2s(J_s-J_w)\}-sp^2\notag\\
+ &-wq\{p+2s(p_s-p_w)-q\}\notag\\
+ &-\tfrac14s\{p-q+2w(q_s-q_w)\}^2-\tfrac14s(p-q)^2.\label{ricred}
+\end{align}
+Although the frame requires $w>0$, no division by $w,s,z$ occurs in the scalar formula. Once strong convexity is proved, the equality extends by continuity to all $y\ne0$.
+
+The desired equation \eqref{goal} is now simply
+\begin{equation}\label{eqH}
+ \boxed{\red(1+wH)=(w+s)(1+wH).}
+\end{equation}
+All the geometric work has reduced to one scalar equation in two variables.
+
+\section{Solving the equation coefficient by coefficient}
+\subsection{A useful ordering of monomials}
+We seek $H=\sum_{i,j\ge0}h_{ij}w^is^j$. Initially this is only a formal series, i.e. a list of coefficients, with no assertion of convergence. Sums and products at each fixed weight involve finitely many coefficients. Assign $w^is^j$ weight $2i+j$. This is a bookkeeping device, not a geometric rescaling. Define the four auxiliary operators
+\[
+ E=w\pd_w,\quad D=s\pd_s,\quad P=w\pd_s,\quad C=sw\pd_w.
+\]
+\begin{center}
+\begin{tabular}{cccc}\toprule
+ Operator & Effect on $w^is^j$ & Index factor & Weight increase\\\midrule
+ $E$ & $i w^is^j$ & $i$ & 0\\
+ $D$ & $j w^is^j$ & $j$ & 0\\
+ $P$ & $j w^{i+1}s^{j-1}$ & $j$ & 1\\
+ $C$ & $i w^is^{j+1}$ & $i$ & 1\\\bottomrule
+\end{tabular}
+\end{center}
+A zero derivative yields zero, not a negative exponent. These symbols refer only to this auxiliary calculation (in particular $C$ is not the Cartan tensor). Define $U=P-E$ and $V=wD-C$. Thus $Uh=w(h_s-h_w)$ and $Vh=ws(h_s-h_w)$. Both obey the product rule. Using $f=1+wH$, equations \eqref{tensor}, \eqref{pq}, \eqref{J} become
+\begin{align}
+ f_s&=PH,& f_w&=(1+E)H,&\ell&=(P-E-1)H,\notag\\
+ T&=f+(w-s)\ell+2V\ell,& \Delta&=fT-ws\ell^2,\notag\\
+ q&=\frac{f(f_s-2f_w+2D\ell)-s\ell f_s}{\Delta},&&\notag\\
+ p&=(f_s-w\ell q)/f,& J&=4p-2q+2Uq.\label{ops}
+\end{align}
+The curvature formula \eqref{ricred} is
+\begin{align}
+ \red={}&(1+2D)p+2(1+E)q-\tfrac12(1+2D)J\notag\\
+ &+\tfrac12spJ+\tfrac12 q(w+2V)J-sp^2-q\{(w+2V)p-wq\}\notag\\
+ &-\tfrac14s(p-q+2Uq)^2-\tfrac14s(p-q)^2.\label{opric}
+\end{align}
+Here $(w+2V)h=wh+2Vh$.
+
+\subsection{The weight-preserving part is diagonal}
+Suppose an unknown term of $H$ has weight $m$. Which expressions can affect weight exactly $m$? Multiplication by $w,s$ and applications of $P,C$ increase weight, and cannot contribute at weight $m$ from this term. The differences $f-1,T-1,\Delta-1$ have positive weight increase relative to their input coefficients of $H$. Their reciprocals exist formally by the geometric series identity $(1+b)^{-1}=1-b+b^2-\cdots$ when $b$ has strictly positive weight. Each coefficient of the reciprocal is a finite sum.
+
+Discarding all positive weight increases reduces \eqref{ops} to
+\[
+ f,T,\Delta\longmapsto 1,\quad p\longmapsto0,\quad
+ q\longmapsto q_0=-2(1+D)(1+E)H,\quad J\longmapsto -2(1+E)q_0.
+\]
+Indeed $f_s$ has positive weight increase, while $f_w$ reduces to $(1+E)H$ and $\ell$ to $-(1+E)H$. The quadratic terms in \eqref{opric} all have a positive weight increase. The weight-preserving part of $\red$ is therefore
+\begin{align*}
+ 2(1+E)q_0+(1+2D)(1+E)q_0
+ &=(1+E)(3+2D)q_0\\
+ &=-2(1+E)^2(1+D)(3+2D)H.
+\end{align*}
+We used $ED=DE$, obvious on monomials. Introduce the diagonal operator
+\begin{equation}\label{diag}
+ \op=2(1+E)^2(1+D)(3+2D),\qquad
+ \op(w^is^j)=d_{ij}w^is^j,\quad d_{ij}=2(i+1)^2(j+1)(2j+3).
+\end{equation}
+The notation $\op$ distinguishes this operator from the Finsler Lagrangian $L$. Every $d_{ij}>0$. There is no exceptional monomial whose coefficient cannot be determined.
+
+\subsection{The recursion and its first coefficients}
+Let $H=\sum_{m\ge0}H_m$, where $H_m=\sum_{2i+j=m}h_{ij}w^is^j$. If $H_0,\ldots,H_{m-1}$ are known, set $f_{<m}=1+w\sum_{k<m}H_k$ and compute the weight-$m$ polynomial
+\[
+ b_m=[\red(f_{<m})-(w+s)f_{<m}]_m.
+\]
+The brackets with subscript mean retain only terms of weight $m$. Adding $H_m$ to $H$ changes that residual by $-\op H_m$ at weight $m$ and has no effect at lower weights. Thus we define
+\begin{equation}\label{rec}
+ H_m=\sum_{2i+j=m}\frac{[w^is^j]b_m}{d_{ij}}w^is^j.
+\end{equation}
+The brackets $[w^is^j]b_m$ denote the coefficient of that monomial. This recursion determines a unique formal series for the chosen ansatz. In particular $H_0=0$ since $b_0=0$. At weight one $b_1=-s$ and $d_{01}=20$, so $H_1=-s/20$.
+
+At weight two, substitute $H=-s/20$. Every nonlinear curvature term containing two copies of $H$ has weight at least three, and $(w+s)wH$ has weight at least four. From \eqref{ops} through weight two we get
+\[
+ p=-w/20,\qquad q=s/5-w/20,\qquad J=2w/5-2s/5.
+\]
+For example $Uq=w/4$, so $4p-2q+2Uq=2w/5-2s/5$. Formula \eqref{opric} now gives $\red=s-9w/20$ through weight two. Subtract $w+s$ to obtain $b_2=-29w/20$. Since $d_{10}=24$,
+\begin{equation}\label{initial}
+ H_2=-29w/480,\qquad
+ f=1-\frac{ws}{20}-\frac{29w^2}{480}+\text{terms of weight at least five}.
+\end{equation}
+The two perturbations have ordinary base degree four since $w,s$ are quadratic in $x$. The required curvature has base degree two. A finite truncation is not an exact solution: convergence of the entire recursion must be proved.
+
+\section{Controlling the nonlinear derivatives}
+A formal solution can diverge. For instance $h=1+t^2h'$ has a formal solution with factorially growing coefficients. In our problem, the divisor $d_{ij}$ is large enough to compensate for all differentiation factors. We now make that statement precise.
+\subsection{Clearing denominators}
+Put $K=f\Delta$. Both $p$ and $q$ have polynomial numerators in $H$ and its derivatives over the common denominator $K$. For any of the four derivations $O=E,D,P,C$,
+\[
+ O(M/K)=\frac{K\,OM-M\,OK}{K^2}.
+\]
+Thus $J$ has denominator dividing $K^2$, and a derivative of $J$ has denominator dividing $K^3$. All products in \eqref{opric} have denominator dividing $K^4$ (for example $qVJ$ and $(Uq)^2$). Multiply the residual in \eqref{eqH} by $K^4$. Its weight-preserving part is exactly $-\op H$ since $K^4-1$ increases weight. The resulting equation is
+\begin{equation}\label{poly}
+ \op H=\poly(H),
+\end{equation}
+where $\poly$ is a finite polynomial in $w,s,H$ and its derivatives. This is not the nonlinear connection $N_i^j$.
+
+After applying product rules, each term of $\poly$ has the form
+\begin{equation}\label{word}
+ c w^a s^b (W_1H)\cdots(W_kH),
+\end{equation}
+where $c\in\RR$, $a,b,k\ge0$ are integers except for $c$, and each $W_\nu$ is a composition (a word) of the operators $E,P,D,C$. The empty word is the identity; $k=0$ denotes a pure monomial. Two facts about these terms are crucial.
+
+\subsection{Fact A: at most two derivatives of each kind}
+Call $E,P$ operators of the first kind and $D,C$ operators of the second kind. For every $W_\nu$ in \eqref{word}, at most two operators of the first kind and at most two of the second kind occur. This is checked directly by following the formulas:
+\begin{center}
+\begin{tabular}{p{.46\linewidth}cc}\toprule
+Expression & First kind & Second kind\\\midrule
+$f_s,f_w,\ell$ & 1 & 0\\
+$T,\Delta,K$, numerators of $p,q$ & 1 & 1\\
+$J$ (uses $U=P-E$) & 2 & 1\\
+$DJ,VJ$ (uses $D,C$) & 2 & 2\\\bottomrule
+\end{tabular}
+\end{center}
+These counts concern each individual copy of $H$, not the total number of derivatives in the expression. Indeed $T$ uses $V=wD-C$ on $\ell$; the numerator for $q$ uses $D\ell$. Forming the numerator of $p$ requires products but no extra differentiation. $J$ uses one additional $U$ on $q$; the longest paths are $DJ$ and $VJ$. Other paths, such as $Eq$ or $Uq$, do not exceed the same bounds. Differentiation of a reciprocal produces products of derivatives of the denominator, and clearing denominators changes only products. A product rule distributes differentiations among individual copies of $H$, so none acquires more than these bounds.
+
+\subsection{Fact B: every remaining term increases weight}
+Let $d_\nu$ denote the number of occurrences of $P,C$ in $W_\nu$. Then every term of $\poly$ satisfies
+\begin{equation}\label{shift}
+ q_*:=2a+b+d_1+\cdots+d_k\ge1.
+\end{equation}
+Indeed $E,D$ preserve weight; $P,C$ increase weight by one. Explicit factors $w,s$ raise it by two and one. The weight of the output of \eqref{word} is the sum of the weights of its inputs plus $q_*$. Differentiation hitting an explicit monomial preserves the predicted increase, or gives zero: for example $P(w^as^b)=b w^{a+1}s^{b-1}$ for $b>0$. Thus the product rule does not lose the weight increase. The only terms of weight increase zero were precisely $-\op H$, removed in \eqref{poly}. The source term $w+s$ also has positive weight. This proves \eqref{shift}.
+
+These two facts suffice. We do not have to expand the entire polynomial $\poly$ or find a numerical bound for all its constants.
+
+\section{An elementary convergence proof}
+\subsection{Rescaling coefficients to compensate for differentiation}
+For any formal series $b(w,s)=\sum b_{ij}w^is^j$, define the one-variable formal series with nonnegative coefficients
+\begin{equation}\label{star}
+ b^*(t)=\sum_{i,j\ge0}\frac{|b_{ij}|}{\binom{i+j}{i}}t^{2i+j}.
+\end{equation}
+The variable $t$ is simply bookkeeping; nothing has yet been evaluated. If $A,B$ are series with nonnegative coefficients, write $A\preceq B$ when every coefficient of $A$ is at most the corresponding coefficient of $B$. Set
+\begin{equation}\label{Z}
+ Z(t)=(\op H)^*(t)=\sum_{i,j\ge0}\frac{d_{ij}|h_{ij}|}{\binom{i+j}{i}}t^{2i+j}.
+\end{equation}
+We want to bound this series, which has larger rescaled coefficients than $H^*$. Three estimates will establish a uniform bound on its partial sums.
+
+\subsection{Estimate 1: multiplication}
+The elementary binomial inequality
+\[
+ \binom{i+j}{i}\binom{k+l}{k}\le\binom{i+j+k+l}{i+k}
+\]
+follows by counting subsets of size $i+k$ in two disjoint sets of sizes $i+j$ and $k+l$. Choosing exactly $i$ elements from the first and $k$ from the second counts only some of the subsets. Apply this inequality to a product of monomials with coefficients $b_{ij},c_{kl}$:
+\[
+ \frac{|b_{ij}c_{kl}|}{\binom{i+j+k+l}{i+k}}
+ \le\frac{|b_{ij}|}{\binom{i+j}{i}}\frac{|c_{kl}|}{\binom{k+l}{k}}.
+\]
+Sum over all contributions to a coefficient, using the triangle inequality. This proves
+\begin{equation}\label{product}
+ (bc)^*\preceq b^*c^*.
+\end{equation}
+In particular multiplication by $w^as^b$ contributes at most $t^{2a+b}$ since the reciprocal binomial coefficient is at most one.
+
+\subsection{Estimate 2: the diagonal divisor absorbs differentiation}
+Consider an input $h_{ij}w^is^j$. After applying $E,D,P,C$, compare its rescaled absolute coefficient to $|h_{ij}|/\binom{i+j}{i}$. For $E,D$ the multipliers are $i,j$ respectively. For $P$ (when $j>0$) and $C$ they are
+\begin{align*}
+ P:&\quad j\frac{\binom{i+j}{i}}{\binom{i+j}{i+1}}=i+1,\\
+ C:&\quad i\frac{\binom{i+j}{i}}{\binom{i+j+1}{i}}=\frac{i(j+1)}{i+j+1}\le j+1.
+\end{align*}
+The $P$ term vanishes when $j=0$. This is the reason for the binomial rescaling: although $P$ differentiates in $s$, its cost is controlled by $i+1$, just like $E$.
+\begin{center}
+\begin{tabular}{cccc}\toprule
+ Operator & Output indices & Rescaled multiplier & Kind\\\midrule
+ $E$ & $(i,j)$ & $i$ & first\\
+ $P$ & $(i+1,j-1)$ & $i+1$ & first\\
+ $D$ & $(i,j)$ & $j$ & second\\
+ $C$ & $(i,j+1)$ & $\le j+1$ & second\\\bottomrule
+\end{tabular}
+\end{center}
+Along a word $W$ from Fact A there are at most four operations. At any intermediate step the current indices differ from the original indices by at most four, so every first-kind factor is bounded by $5(i+1)$, and every second-kind factor by $5(j+1)$. There are at most two of either kind. Thus the product of multipliers is at most
+\[
+ 5^4(i+1)^2(j+1)^2\le 5^4d_{ij},
+\]
+where the last inequality follows from \eqref{diag}. The same generous constant works for words of length less than four, including the identity. If $d$ is the number of $P,C$ in $W$, its output weight increases by $d$. Summing the estimates yields
+\begin{equation}\label{wordbound}
+ (WH)^*\preceq 625\,t^d Z(t).
+\end{equation}
+For example the word $EP$ sends $w^is^j$ to $j(i+1)w^{i+1}s^{j-1}$ and its rescaled multiplier is $(i+1)^2$. This illustrates why two first-kind operations are absorbed by the square $(i+1)^2$ in $d_{ij}$. The bound \eqref{wordbound} works uniformly for all the words in the polynomial.
+
+\subsection{Estimate 3: a polynomial bounds the recursion}
+Apply \eqref{product} and \eqref{wordbound} to one term \eqref{word}. Its rescaled series is bounded coefficientwise by
+\[
+ |c|\,t^{2a+b+d_1+\cdots+d_k}(625 Z)^k.
+\]
+By Fact B, the exponent of $t$ is at least one. For each term in the finite expansion of $\poly$, insert the monomial $|c|625^k t^{q_*-1}u^k$ into a polynomial $Q(t,u)$. If several terms give the same monomial, add their coefficients. This defines a finite polynomial with nonnegative coefficients, even without explicitly computing them. The triangle inequality and \eqref{poly} then imply
+\begin{equation}\label{majorant}
+ \boxed{Z(t)\preceq tQ(t,Z(t)).}
+\end{equation}
+A series that bounds another coefficientwise is often called a majorant. We will not appeal to a general majorant theorem: the next argument proves everything needed here using only finite polynomials and elementary induction.
+
+\subsection{The bounded-partial-sums argument}
+Write $Z(t)=\sum_{n\ge0}z_nt^n$ with $z_n\ge0$. Let $Z_m(t)=\sum_{n=0}^m z_nt^n$ and $Z_{-1}=0$. The factor $t$ on the right of \eqref{majorant} is decisive. To compute coefficients up to degree $m$ of $tQ(t,Z)$ one needs only coefficients of $Z$ up to degree $m-1$: powers of $Z$ are finite convolutions of nonnegative indices, and the extra $t$ raises every output degree. Hence replacing $Z$ by $Z_{m-1}$ leaves those coefficients unchanged.
+
+Truncating \eqref{majorant} to degree $m$ gives
+\[
+ Z_m\preceq [tQ(t,Z_{m-1})]_{\le m}\preceq tQ(t,Z_{m-1}).
+\]
+Both sides are now finite polynomials, with nonnegative coefficients on the right, so we may evaluate at any real $t\ge0$:
+\begin{equation}\label{finite}
+ Z_m(t)\le tQ(t,Z_{m-1}(t)).
+\end{equation}
+Choose $t_0>0$ so small that $t_0Q(t_0,1)\le1$. To see explicitly that this is possible, set $S=Q(1,1)$, the sum of its finitely many coefficients. For $0\le t\le1$, $Q(t,1)\le S$, so any $0<t_0\le1/(1+S)$ works. Its numerical value is unnecessary.
+
+We claim $Z_m(t_0)\le1$ for every $m$. For $m=-1$ this is true. If $0\le Z_{m-1}(t_0)\le1$, then nonnegative coefficients of $Q$ give
+\[
+ Z_m(t_0)\le t_0Q(t_0,Z_{m-1}(t_0))\le t_0Q(t_0,1)\le1.
+\]
+The induction is complete. Because $z_n\ge0$, the sequence
+\[
+ 0\le Z_0(t_0)\le Z_1(t_0)\le Z_2(t_0)\le\cdots\le1
+\]
+is increasing and bounded, hence converges. In other words $Z(t_0)$ converges and is at most one. This is the entire existence estimate. We did not assume convergence of an infinite series when evaluating \eqref{finite}; we evaluated finite polynomials, bounded them uniformly, and took their limit.
+
+\subsection{Return to the two-variable series}
+Since $\binom{i+j}{i}\le2^{i+j}$, choose $r_w=t_0^2/2$ and $r_s=t_0/2$. For $|w|\le r_w$ and $|s|\le r_s$,
+\begin{align*}
+ |h_{ij}|\,|w|^i|s|^j
+ &\le |h_{ij}|\frac{t_0^{2i+j}}{2^{i+j}}
+ \le \frac{|h_{ij}|}{\binom{i+j}{i}}t_0^{2i+j}\\
+ &\le \frac{d_{ij}|h_{ij}|}{\binom{i+j}{i}}t_0^{2i+j}.
+\end{align*}
+The sum of the last expression is $Z(t_0)\le1$. Hence the defining series of $H$ converges absolutely and uniformly on that closed rectangle, by comparison with a convergent numerical series.
+
+We also need derivatives. On a smaller rectangle $|w|\le\theta r_w$, $|s|\le\theta r_s$ with $0<\theta<1$, the absolute value of a differentiated monomial $\pd_w^a\pd_s^b(h_{ij}w^is^j)$, for $i\ge a,j\ge b$, is bounded by
+\[
+ \frac{|h_{ij}|r_w^ir_s^j}{r_w^a r_s^b}(i+j)^{a+b}\theta^{i+j-a-b}.
+\]
+Terms with $i<a$ or $j<b$ vanish. The extra factor $(i+j)^{a+b}\theta^{i+j-a-b}$ is bounded uniformly in $i,j$ for each fixed $a,b$, since exponential decay dominates every fixed power (interpret the zero-order factor as one when $i+j=0$). Thus the differentiated series converge uniformly on every smaller rectangle. The elementary termwise differentiation theorem, or integration of the uniformly convergent derivative series along coordinate lines, identifies them with the actual derivatives of $H$.
+
+The function $H$ is real analytic: a convergent power series defines an analytic function in the interior of its domain of convergence. One may also see this at any interior point by expanding each monomial about that point with the binomial theorem and using absolute convergence on a slightly larger rectangle to rearrange the sums.
+
+\section{The analytic solution is a full-slit Finsler metric}
+\subsection{The Einstein equation is exact}
+The coefficients were chosen so that every coefficient of the formal residual is zero. The polynomial identity \eqref{poly} therefore holds for the convergent functions: all finite products and derivatives can be computed by the convergent series, and their coefficients agree. This is not a finite-order approximation.
+
+At $(w,s)=(0,0)$, $f=T=\Delta=1$. By continuity there exists a smaller open rectangle on which $f\Delta\ne0$. Divide the cleared equation by $(f\Delta)^4$ there to recover \eqref{eqH} exactly.
+
+\subsection{Every nonzero direction lies in the same domain}
+Choose $\rho>0$ so small that $[0,\rho^2]\times[0,\rho^2]$ lies in this rectangle. For every $|x|<\rho$ and $y\ne0$,
+\[
+ 0\le s=\frac{\beta^2}{\alpha^2}\le|x|^2<\rho^2,\qquad
+ 0\le w=|x|^2-s<\rho^2.
+\]
+Thus the same formula $L=\alpha^2(1+wH)$ applies to every nonzero velocity. Both $w,s$ are analytic on $TM_0$; their only denominator is $\alpha^2=a_{ij}y^iy^j>0$. No division by $\sqrt w$ occurs in the definition of $L$, so the frame used for computation causes no actual singularity at $w=0$. Likewise $s=0$ is harmless.
+
+\subsection{Strong convexity uniformly over all directions}
+We have $L(0,y)=\alpha^2$ for every $y\ne0$, so $g_{ij}(0,y)=\delta_{ij}$. The fundamental tensor is continuous on $TM_0$ and zero-homogeneous in $y$, so it suffices to check unit velocities. There is a single smaller base radius on which $g$ is positive definite for every unit velocity. Indeed, if no radius ensured $\|g(x,e)-I\|<1/2$ in the Euclidean operator norm, there would exist $x_k\to0$ and unit $e_k$ with $\|g(x_k,e_k)-I\|\ge1/2$. Compactness of the unit sphere provides a subsequence $e_k\to e_*$. Continuity gives $g(x_k,e_k)\to g(0,e_*)=I$, a contradiction.
+
+Shrink $\rho$ accordingly. For all $y\ne0$ and $v\ne0$,
+\[
+ g_{ij}(x,y)v^iv^j\ge |v|^2-\|g(x,y)-I\|\,|v|^2>\tfrac12|v|^2.
+\]
+This is strong convexity. Euler's theorem for $L$ gives $y^i\vd_iL=2L$; differentiating once vertically and contracting again with $y$ yields $g_{ij}y^iy^j=L$. Thus $L>0$ on $TM_0$ and $F=\sqrt L$ is positive and real analytic. It extends continuously by zero to the zero section since $L=\alpha^2 f$ and $f$ is locally bounded. The construction is reversible and $F$ is positively one-homogeneous by \eqref{ansatz}.
+
+\subsection{Conclusion}
+The curvature calculation applies where $w>0$. At each fixed $x\ne0$ the velocities with $w>0$ are dense, and at $x=0$ one may approach by base points with $w>0$. The equality therefore extends by continuity to all of $TM_0$. Equation \eqref{eqH} gives
+\[
+ \Ric(x,y)=\alpha^2\red(f)=\alpha^2(w+s)f=|x|^2L(x,y).
+\]
+Taking two vertical derivatives and using $\vd_i\lambda(x)=0$ yields
+\[
+ \boxed{R_{ij}=\tfrac12\vd_i\vd_j\Ric=|x|^2g_{ij}.}
+\]
+The ball $M=\{|x|<\rho\}$ is connected and $|x|^2$ is not constant on it. This proves Theorem \ref{thm}. \hfill$\square$
+
+\medskip\textbf{Scope.} The recursion \eqref{rec} specifies the exact analytic Lagrangian, and the coefficient bound proves that it exists on some open ball for all nonzero velocity directions. A closed formula or explicit numerical radius is not provided. The proof follows the cited repository construction; it does not assert independent peer review.
+\end{document}
