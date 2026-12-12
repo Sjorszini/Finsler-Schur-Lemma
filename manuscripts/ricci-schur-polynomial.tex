@@ -1,0 +1,235 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in,a4paper]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\LL}{\mathcal L}
+\title{A regular Finsler Ricci--Schur counterexample\\by polynomial iteration}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{theorem}
+On a ball about the origin in $\mathbb R^3$ there exists a positive, reversible,
+real analytic Finsler metric, strongly convex on the entire slit tangent bundle,
+whose Ricci scalar satisfies
+\[
+ \Ric=|x|^2 L,\qquad L=F^2.
+\]
+\end{theorem}
+
+We use the full-spray convention $\ddot\gamma^i+G^i=0$,
+$g_{ij}=\frac12\bar\partial_i\bar\partial_j L$ and
+$N_i{}^j=\frac12\bar\partial_i G^j$.
+The metric is specified by a sequence of polynomials. Its convergence
+requires only a uniform bound on their coefficients. This gives another
+proof of the same normalized local construction, not a finite closed formula.
+
+\section{The construction}
+For $y\ne0$ decompose $x$ along and perpendicular to the velocity:
+\[
+ r=|y|,\quad e=y/r,\quad z=x\cdot e,\quad X=x-ze,
+ \qquad w=|X|^2,\quad s=z^2.
+\]
+Thus $u=w+s=|x|^2$. Seek $F=r\phi$, where $\phi=1+wH(w,s)$.
+Introduce the derivations
+\[
+ E=w\partial_w,\quad D=s\partial_s,\quad P=w\partial_s,
+ \qquad A=E-P,\quad C=sA.
+\]
+For any polynomial $H$ define
+\begin{align}
+ h&=(1+A)H,\notag\\
+ K&=\phi+2(s-w)h+4Ch,\notag\\
+ B&=-\frac{PH+2(1+D)h}{K},
+ &a&=\frac{PH+2wBh}{\phi},
+ &Q&=(1+A)B.\label{defs}
+\end{align}
+The curvature formula, proved below, is $\Ric=r^2 R$, where
+\begin{align}
+ R={}&6Q-2a+4PB+4wB(a+B-Q)\notag\\
+     &+2s\big[a^2-Q^2-(B-Q)^2\big]+4(D+2BC)(Q-a).\label{R}
+\end{align}
+Here $BC$ means the derivation $C$ followed by multiplication by $B$.
+
+Let $\LL=4(1+E)^2(1+D)(3+2D)$. Its inverse simply divides each monomial
+by a positive integer:
+\[
+ \LL^{-1}(w^i s^j)=\frac{w^i s^j}{4(i+1)^2(j+1)(2j+3)}.
+\]
+Start at $H_0=0$ and use the single iteration
+\begin{equation}\label{iterate}
+ \boxed{\quad H_{n+1}=H_n+\LL^{-1}\big[\phi_n^2K_n^4
+                    (R_n-u\phi_n^2)\big].\quad}
+\end{equation}
+The subscript $n$ denotes evaluation of \eqref{defs}--\eqref{R} at $H_n$.
+The factor $\phi_n^2K_n^4$ cancels every denominator, so every $H_n$ is a
+polynomial. Equivalently the inverse is an elementary double integral:
+\[
+ \LL^{-1}b(w,s)=\tfrac12\int_0^1\!\int_0^1
+ (-\log t)v(1-v)b(tw,v^2s)\,dv\,dt.
+\]
+We will prove convergence to $H$. For orientation the resulting profile is
+\[
+ \phi=1-\frac{ws}{40}-\frac{29w^2}{960}
+          +O((|w|+|s|)^3).
+\]
+No finite truncation is asserted to be Einstein.
+
+\section{The curvature formula}
+The following calculation uses the two conserved quantities instead of
+inverting the fundamental tensor. For an analytic $H$ near zero, $F$ is
+already a regular norm on a sufficiently small base ball, by continuity
+from the Euclidean metric. Rotational symmetry and homogeneity imply on
+$w,s>0$ that $G=2r^2(zae+BX)$ for suitable $a,B$.
+Along a geodesic $\dot x=y$ and $\dot y=-G$, hence
+\[
+ \dot r=-2r^2za,\qquad \dot e=-2rBX,\qquad
+ \dot w=4rzBw,\qquad \dot s=2rz(1-2wB).
+\]
+Consequently differentiation of a function of $w,s$ along the geodesic is
+$2rz\mathcal T$, with $\mathcal T=\partial_s+2BA$.
+
+The speed $F=r\phi$ is constant; therefore $a=\mathcal T\phi/\phi$.
+The second first integral is the rotational momentum $x\times\bar\partial F$,
+constant by the Euler--Lagrange equation and rotation invariance.
+Indeed $h=\phi_w-\phi_s$ and
+\[
+ \bar\partial F=\phi e-2zhX,\qquad
+ |x\times\bar\partial F|^2=wM^2,\qquad M=\phi+2sh.
+\]
+Conservation gives $\mathcal T M=-BM$, so
+$B=-M_s/(M+2AM)$. But $M_s=PH+2(1+D)h$ and
+$M+2AM=K$ in \eqref{defs}, since $A\phi=wh$ and $As=-w$.
+The formula for $a$ follows from $\mathcal T\phi=PH+2wBh$.
+Thus \eqref{defs} gives the canonical spray without matrix inversion.
+
+For completeness the trace-curvature computation is short. Put
+$J=4a-2Q$. In the orthonormal frame beginning with $e,X/\sqrt w$,
+the plane block of $N/r$ and its third diagonal entry are
+\[
+ \begin{pmatrix}
+  2za &\sqrt w[a-B+2s(a_s-a_w)]\\
+  2\sqrt w B &z(a+B-2Q)
+ \end{pmatrix},\qquad z(a-B).
+\]
+To obtain the second column use $r\,de=v$, $r\,dz=X\cdot v$ and
+$r\,dX=-(X\cdot v)e-zv$ for a vertical variation $v\perp e$.
+The first column follows from homogeneity. The trace is $\tr N=rzJ$,
+and $\diver_xG/r^2=2(1+2D)a+4(1+E)B$.
+In the full-spray convention,
+\[
+ \Ric=\diver_xG-y^i\partial_i\tr N+G^i\bar\partial_i\tr N-\tr(N^2).
+\]
+The second term divided by $r^2$ is $-(1+2D)J$; the third is
+$2saJ+2wBJ-4BCJ$. The fourth is
+\[
+ -4sa^2-4wB(a-B)+8BCa-s(a+B-2Q)^2-s(a-B)^2.
+\]
+Substitute $J=4a-2Q$ and $(1+E)B=Q+PB$ to obtain \eqref{R}.
+The final formulas have no division by $w$ or $s$ and hence extend
+through the exceptional directions by continuity.
+
+\section{Convergence of the polynomial iteration}
+Give $w^i s^j$ weight $2i+j$. The operators $E,D$ preserve weight;
+$P$ and $sE$ increase it by one, and $C=sE-wD$ strictly increases it.
+The polynomial
+\[
+ \mathcal N(H)=\LL H+\phi^2K^4(R-u\phi^2)
+\]
+satisfies $\LL H_{n+1}=\mathcal N(H_n)$.
+To see that it is polynomial, $B,Q,a$ have denominators dividing
+$K,K^2,\phi K$, respectively. A derivative of these quotients adds at
+most one power of each relevant denominator. The factors $B$ in the
+last term of \eqref{R} and the squares are covered by $\phi^2 K^4$.
+Both $K,\phi$ have constant coefficient one.
+
+\emph{Every term of $\mathcal N$ strictly increases total input weight.}
+In fact the weight-preserving part of the definitions is obtained by
+omitting explicit $w,s,P,sE$ shifts. It is
+\[
+ \phi,K\mapsto1,\quad a\mapsto0,\quad
+ B\mapsto-2(1+D)(1+E)H,\quad Q\mapsto(1+E)B.
+\]
+Thus the weight-preserving part of $R$ is $(6+4D)Q=-\LL H$;
+it cancels in $\mathcal N$. This proves the assertion, including the
+source, which starts with $u=w+s$. By induction, $H_{n+1}-H_n$ has
+weight at least $n+1$: for $n=0$ this follows from $\mathcal N(0)$,
+and in a difference of two evaluations of $\mathcal N$ each term contains
+at least one difference factor and raises weight by at least one.
+Hence every coefficient eventually stops changing.
+
+It remains to bound their size. For a polynomial $b=\sum b_{ij}w^i s^j$ put
+\[
+ \|b\|_t=\sum_{i,j}\frac{|b_{ij}|}{\binom{i+j}{i}}t^{2i+j},\qquad 0<t\le1.
+\]
+Counting subsets of disjoint finite sets gives
+$\binom{i+j}{i}\binom{k+l}{k}\le\binom{i+j+k+l}{i+k}$, hence
+$\|bc\|_t\le\|b\|_t\|c\|_t$.
+For the normalized coefficient of a single monomial the four letters
+$E,P,D,sE$ have respective multipliers (apart from the weight factor)
+\[
+ i,\qquad i+1,\qquad j,\qquad
+ \frac{i(j+1)}{i+j+1}\le j+1,
+\]
+where $P$ annihilates the monomial if $j=0$.
+
+Each differentiated copy of $H$ occurring in the expanded polynomial
+$\mathcal N$ uses at most two letters of each pair $\{E,P\}$ and
+$\{D,sE\}$. This follows directly from \eqref{defs}--\eqref{R}:
+$h$ uses one of the first pair; $K$ and the numerator of $B$ add
+at most one of the second; $a$ uses only these factors;
+$Q$ or $PB$ adds one of the first pair; the final derivation of $Q-a$
+adds one of the second. Expand $C=sE-wD$ and apply the product rule,
+including to the denominators before clearing them. Derivatives of explicit
+monomials change only their exponents and numerical coefficients.
+For any resulting word $W$ of weight increase $d$, the four multiplier
+bounds above and the fact that indices change by at most four give
+\[
+ \|WH\|_t\le 5^4 t^d\|\LL H\|_t,
+\]
+since the divisor of $\LL$ dominates $(i+1)^2(j+1)^2$.
+
+There are only finitely many terms in $\mathcal N$ and each raises weight.
+Submultiplicativity and this word estimate therefore give a single finite
+constant $c_0$ such that
+\begin{equation}\label{bound}
+ \boxed{\quad \|\LL H\|_t\le1
+ \quad\Longrightarrow\quad \|\mathcal N(H)\|_t\le c_0t.\quad}
+\end{equation}
+Indeed each term $c w^a s^b\prod WH$ is bounded by
+$|c|(5^4)^{p}t^{2a+b+\sum d}$ for $p$ factors, and the exponent of $t$
+is at least one. Summing these constants proves \eqref{bound};
+no value of $c_0$ is needed.
+
+Choose $t>0$ with $t\le1$ and $c_0t\le1$. Starting from $H_0=0$,
+\eqref{bound} gives $\|\LL H_n\|_t\le1$ for all $n$.
+Every finite sum of the stabilized coefficients obeys the same bound.
+As $\binom{i+j}{i}\le2^{i+j}$ and the divisor of $\LL$ is at least one,
+the limit series $H$ converges absolutely for $|w|\le t^2/2$,
+$|s|\le t/2$. More explicitly, on the smaller rectangle
+$|w|\le\eta^2t^2/2$, $|s|\le\eta t/2$ with $0<\eta<1$,
+$H_m-H_n$ for $m>n$ has absolute sum at most $2\eta^{n+1}$.
+The polynomial iterates thus converge there. Derivatives converge on
+still smaller rectangles, since any fixed power of the indices is
+absorbed by the geometric decay. This proves analyticity and permits
+passage to the limit in the polynomial equation.
+
+Finally $\phi=K=1$ at the origin; they remain nonzero nearby. The limit
+of \eqref{iterate} therefore gives $R=u\phi^2$ exactly. Since
+$0\le w,s\le|x|^2$, the result holds for all nonzero velocities on a
+single small base ball. At $x=0$ we have $L=|y|^2$ and $g_{ij}=\delta_{ij}$;
+continuity, compactness of the Euclidean unit sphere and zero-homogeneity
+of $g$ ensure positivity and strong convexity on a smaller ball.
+The norm is reversible and analytic on $TM_0$. Thus $\Ric=|x|^2L$,
+with nonconstant coefficient, as required. \hfill$\square$
+
+\medskip\noindent\textit{Status.} This proof retains the binomial coefficient
+normalization of the earlier elementary proof, but avoids the separate
+formal-series construction and scalar implicit majorant. The compact
+curvature identities and polynomial iteration have been checked using
+exact symbolic arithmetic. Independent mathematical review remains pending.
+\end{document}
