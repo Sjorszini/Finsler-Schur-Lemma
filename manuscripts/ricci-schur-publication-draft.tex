@@ -1,0 +1,272 @@
+\documentclass[11pt]{amsart}
+\usepackage[a4paper,margin=0.92in]{geometry}
+\usepackage{amsmath,amssymb}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\J}{\mathcal J}
+\title[A counterexample to the Finsler Ricci--Schur conjecture]{A regular Finsler counterexample to the Ricci--Schur conjecture}
+\date{}
+% Author and affiliations to be supplied by the author.
+\begin{document}
+\begin{abstract}
+We construct a reversible, real analytic, strongly convex Finsler metric on
+a ball in $\mathbb R^3$ whose Ricci scalar satisfies
+$\Ric=|x|^2 F^2$. The metric is regular on the entire slit tangent bundle.
+It is specified by a recursive power series whose convergence follows from
+an elementary one-variable majorant.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+In Riemannian geometry, the contracted Bianchi identity implies that
+an Einstein metric in dimension $n\geq3$ has constant Einstein coefficient.
+For Finsler metrics one must distinguish two analogues of Schur's theorem.
+The flag-curvature version is valid, whereas the Ricci version asks
+whether $\Ric=\lambda(x)F^2$ implies constancy of $\lambda$.
+This question is discussed in the survey of Bao and Robles~\cite{BR},
+where it is proved for regular Randers metrics (Lemma~11).
+Villase\~nor~\cite[Corollary 4.2]{V} establishes the Ricci version for
+weakly Landsberg metrics. In the spherically symmetric setting,
+Mo and Zhou~\cite[Proposition 5.2 and Remark 5.3]{MZ} derive the Einstein
+equation and suggest investigating whether Schur's theorem holds
+in this class.
+
+Here we show that even spherical symmetry, reversibility and real
+analyticity do not suffice. By $\Ric$ we mean the two-homogeneous
+trace of the spray curvature, not its normalization $\Ric/F^2$.
+All statements about regularity refer to every nonzero tangent vector,
+not merely a conic subset of each tangent space.
+\begin{theorem}
+There exists a reversible real analytic Finsler metric on a ball in $\mathbb R^3$,
+strongly convex on the entire slit tangent bundle, satisfying
+$\Ric=|x|^2 L$, where $L=F^2$.
+\end{theorem}
+Equivalently, if $R_{ij}=\tfrac12\bar\partial_i\bar\partial_j\Ric$ and
+$g_{ij}=\tfrac12\bar\partial_i\bar\partial_jL$, the metric satisfies
+$R_{ij}=|x|^2g_{ij}$. The example is local in the base but global in the
+nonzero velocity variable. No completeness or finite elementary formula
+is required.
+
+We first specify the metric by a single scalar recursion. Two conservation
+laws give its spray, and the curvature equation is then reduced to a
+first-order integral system. Its convergence is proved by comparison with
+one explicit convergent power series.
+
+\section{The counterexample}
+Put $r=|y|$, $e=y/r$, $z=x\cdot e$, $X=x-ze$ and
+\[
+ w=|X|^2,\qquad s=z^2,\qquad u=w+s=|x|^2.
+\]
+For any polynomial $H$ write $F=r\phi$, $\phi=1+wH$, and let $R(H)=\Ric_F/r^2$.
+This is analytic in $w,s$ near zero, as the formulas below show.
+Give $w^is^j$ weight $2i+j$, and denote the weight-$m$ part of a series by
+$[\ ]_m$. Define the diagonal operator
+\[
+ \mathcal S(w^is^j)=\frac{w^is^j}{4(i+1)^2(j+1)(2j+3)}.
+\]
+Starting with $H_0=0$, successively append one weight at a time:
+\begin{equation}\label{scalar}
+ \boxed{\quad H_m=H_{m-1}+\mathcal S
+ [R(H_{m-1})-u(1+wH_{m-1})^2]_m,\qquad m\ge1.\quad}
+\end{equation}
+The counterexample is $F=r(1+w\lim_m H_m)$. Its first terms are
+\[
+ F=r\left(1-\frac{ws}{40}-\frac{29w^2}{960}
+                 +O((|w|+|s|)^3)\right).
+\]
+We prove below that the scalar recursion converges analytically. The auxiliary
+functions used in the proof are not needed in the definition \eqref{scalar}.
+In particular the first terms alone do not define an Einstein metric.
+Squaring the expansion gives
+\[
+ L=r^2-\frac{29}{480}|x|^4r^2
+       +\frac{17}{240}|x|^2(x\cdot y)^2
+       -\frac{(x\cdot y)^4}{96r^2}+O(|x|^6r^2),
+\]
+uniformly for unit velocities. This displays the first nonquadratic
+dependence on the velocity.
+
+\section{Conservation laws and curvature}
+Use the full-spray convention $\ddot\gamma^i+G^i=0$ and
+$N_i{}^j=\tfrac12\bar\partial_i G^j$, $g_{ij}=\tfrac12\bar\partial_i\bar\partial_j L$.
+Introduce
+\[
+ E=w\partial_w,\quad D=s\partial_s,\quad P=w\partial_s,\quad A=E-P,\quad C=sA,
+ \qquad h=(1+A)H=\phi_w-\phi_s.
+\]
+For analytic $H$, $F=r\phi$ is a regular norm on a sufficiently small common
+ball: at $x=0$ its fundamental tensor is Euclidean, so compactness of the unit
+sphere and continuity give strong convexity. Work first on $w,s>0$.
+By spherical symmetry and reversibility the spray has the form
+$G=2r^2(zae+BX)$. Along a geodesic, $\dot r=-2r^2za$,
+$\dot e=-2rBX$, $\dot w=4rzBw$ and $\dot s=2rz(1-2wB)$.
+Thus differentiation of a function of $w,s$ along the geodesic is
+$2rz\mathcal T$, with $\mathcal T=\partial_s+2BA$.
+Constancy of the speed gives $a\phi=\mathcal T\phi$.
+The rotational momentum $x\times\bar\partial F$ is conserved, and
+$\bar\partial F=\phi e-2zhX$, so its squared length is $wM^2$ with
+$M=\phi+2sh$. Hence $\mathcal T M=-BM$. Using $A\phi=wh$, $As=-w$, we obtain
+\begin{equation}\label{spray}
+ a\phi=PH+2wBh,\qquad B(\phi+2(s-w)h+4Ch)=-PH-2(1+D)h.
+\end{equation}
+The two denominators equal one at zero. Put $Z=(1+A)B-a$. Then
+\begin{equation}\label{ric}
+ \begin{split}
+ R={}&2(3+2D)Z+4a+4PB+4wB(B-Z)\\
+     &-2s[Z^2+2aZ+(B-Z-a)^2]+8BCZ.
+ \end{split}
+\end{equation}
+Here $BC$ means differentiation by $C$ followed by multiplication by $B$.
+For verification, in the orthonormal frame beginning with $e,X/\sqrt w$,
+$N/r$ has plane block and transverse entry
+\[
+ \begin{pmatrix}2za&\sqrt w[a-B+2s(a_s-a_w)]\\
+ 2\sqrt wB&z(B-a-2Z)\end{pmatrix},\qquad z(a-B).
+\]
+Indeed a vertical variation $v\perp e$ gives $r\,de=v$, $r\,dz=X\cdot v$,
+$r\,dX=-(X\cdot v)e-zv$; the first column follows by homogeneity.
+Consequently $\tr N=2rz(a-Z)$ and $\operatorname{div}_xG/r^2=2a+4Da+4(Z+a+PB)$.
+The geodesic derivative of the trace divided by $r^2$ is
+$2(1-2wB-2sa)(a-Z)+4(D+2BC)(a-Z)$, since $\dot z=r(1-2wB)$.
+The trace of the square divided by $r^2$ is
+$4sa^2+4wB(a-B)-8BCa+s(B-a-2Z)^2+s(a-B)^2$.
+Substitution in $\Ric=\operatorname{div}_xG-\frac{d}{d\tau}\tr N-\tr(N^2)$
+gives \eqref{ric}. All derivatives of $a$ cancel. The formulas have no
+singularities at the exceptional directions near the origin.
+
+\section{An elementary integral iteration}
+Define the three polynomial-preserving integral operators
+\[
+ \J b=\int_0^1 b(tw,s+(1-t)w)\,dt,\quad
+ I_1b=\int_0^1 b(w,ts)\,dt,\quad I_3b=\int_0^1 t^2 b(w,t^2s)\,dt.
+\]
+They invert $1+A$, $1+D$ and $3+2D$, respectively, by differentiation under
+the integrals. Starting with $U=V=a=0$, set
+\[
+ h=I_1U,\qquad Z=I_3V,\qquad H=\J h,\qquad B=\J(Z+a),\qquad \phi=1+wH,
+\]
+and compute the following three updates in order, then repeat:
+\begin{equation}\label{step}
+ \begin{aligned}
+ a_+&=PH+2wBh-wHa,\\
+ V_+&=\tfrac12 u\phi^2-2a_+-2PB-2wB(B-Z)
+       +s[Z^2+2aZ+(B-Z-a)^2]-4BCZ,\\
+ U_+&=-\tfrac12[\J(I_3 V_++a_+)+PH+B(wH+2(s-w)h+4Ch)].
+ \end{aligned}
+\end{equation}
+At a fixed point these are exactly \eqref{spray} and $R=u\phi^2$, since
+$U=(1+D)h$, $V=(3+2D)Z$.
+We may regard the iterates initially as finite polynomials, without assuming
+convergence. The three integrals never lower weight: in $\J$ each replacement of an $s$
+by a $w$ raises weight. The operators $P,C$ strictly raise weight. Each term
+in the updates that depends on old data therefore raises weight at least one,
+including the terms using $a_+,V_+$ already computed on earlier lines.
+The first iterate has positive weight. Induction shows that each coefficient
+of the iterates stops changing after finitely many steps.
+
+\section{Convergence by a one-variable comparison}
+The only issue is the size of the stabilized coefficients. Rescale $w=\epsilon v$
+with $\epsilon=1/16$, and put $q=v+s$, $\kappa=\epsilon/(1-\epsilon)=1/15$.
+For a series $b(v,s)$ and a nonnegative one-variable series $Y(q)$ write
+$b\preceq Y$ if the absolute value of each coefficient of $b$ is at most
+its counterpart in $Y(v+s)$. Products and sums can be bounded by multiplying
+and adding their nonnegative majorants. No weighted norm is needed.
+
+Suppose $b\preceq Y$. All three integrals preserve positivity of coefficients,
+and in rescaled variables
+\[
+ \J Y(q)=\int_0^1 Y(s+[\epsilon+(1-\epsilon)t]v)\,dt\preceq Y(q).
+\]
+Since $P=\epsilon v\partial_s$, integrating the derivative gives
+\[
+ P\J Y(q)=\kappa[Y(q)-Y(s+\epsilon v)]\preceq\kappa Y(q).
+\]
+Also $I_k b\preceq Y$ for $k=1,3$, and $I_3Y\preceq I_1Y$ by their monomial
+multipliers $1/(2j+3)$ and $1/(j+1)$. Now $C=sE-\epsilon vD$, and
+\[
+ sE I_1Y(q)=v[Y(q)-Y(v)],\qquad
+ \epsilon vD I_1Y(q)=\epsilon v[Y(q)-I_1Y(q)].
+\]
+Both right sides have nonnegative coefficients. Applying the same bounds to
+$I_3$, and using $v\preceq q$, proves the four comparison rules
+\begin{equation}\label{comparison}
+ \boxed{\J b\preceq Y,\quad P\J b\preceq\kappa Y,\quad
+ I_k b\preceq Y,\quad CI_k b\preceq 2qY\quad(k=1,3).}
+\end{equation}
+These identities replace the binomial normalization and derivative estimates.
+
+If $U,V,a\preceq Y$, then $h,Z,H\preceq Y$, $B\preceq2Y$,
+$PH\preceq\kappa Y$, $PB\preceq2\kappa Y$, $Ch,CZ\preceq2qY$, and
+$\phi\preceq1+qY$. The absolute coefficients of $w,s,u,s-w$ are dominated
+by those of $q$. Applying these inequalities successively to \eqref{step}
+ gives
+\[
+ \begin{aligned}
+ a_+&\preceq\kappa Y+5qY^2,\\
+ V_+&\preceq6\kappa Y+\tfrac12 q(1+qY)^2+57qY^2,\\
+ U_+&\preceq4\kappa Y+\tfrac14 q(1+qY)^2+42qY^2.
+ \end{aligned}
+\]
+For instance, in the second line the four quadratic contributions have
+bounds $10,12,19,16$ times $qY^2$ (the first comes from $2a_+$;
+$2PB$ contributes only to the linear bound). In the third line the final
+product costs at most $22qY^2$ before division by two.
+Since $6\kappa<1/2$, all three updates are dominated by
+\[
+ \tfrac12 Y+\tfrac12 q(1+qY)^2+60qY^2.
+\]
+Choose the single scalar majorant to be the analytic germ
+\[
+ \boxed{\quad Y(q)=\frac{2q}{1-2q^2+\sqrt{1-484q^2}}.\quad}
+\]
+It satisfies $Y=q(1+qY)^2+120qY^2$ and has nonnegative coefficients:
+starting from its zero constant coefficient, the latter equation determines
+successive coefficients using only earlier ones and nonnegative operations.
+The common bound for the updates is now exactly $Y$. By induction every
+iterate is dominated by this same convergent scalar series. Coefficient
+stabilization proves that the three limit series converge absolutely when
+$|v|+|s|$ is sufficiently small. Their derivatives converge termwise on smaller
+neighborhoods, by the elementary power-series criterion. The limits of the
+integral outputs also converge by \eqref{comparison}; all fixed point
+identities hold as analytic identities, not merely finite Taylor identities.
+Thus $R=u\phi^2$ exactly. Since $0\le w,s\le|x|^2$ for every $y\ne0$, one
+common small ball suffices. The resulting metric is positive, reversible,
+analytic and strongly convex by the argument in Section 2.
+
+\section{Why the single scalar recursion works}
+Finally, the weight-preserving part of the dependence of \eqref{spray}--\eqref{ric}
+on $H$ is particularly simple: omit terms with an explicit $w,s,P,sE$ shift.
+Then $\phi$ and the factor of $B$ in \eqref{spray} reduce to one, $a$ to zero,
+$B$ to $-2(1+D)(1+E)H$ and $Z$ to $(1+E)B$. Hence the weight-preserving part
+of $R$ is $-4(1+E)^2(1+D)(3+2D)H=-\mathcal S^{-1}H$.
+Every other term, including the $H$-dependent part of the source, strictly
+raises input weight. In the analytic solution just constructed $H$ has
+zero constant coefficient. Its weight-$m$ coefficient is therefore uniquely
+determined by the lower weights, precisely by \eqref{scalar}. Induction
+identifies every $H_m$ with the weight truncation of the analytic solution.
+The scalar recursion converges to that solution. For instance, at weight
+one the reduced residual of $H=0$ is $-s$, giving $-s/40$.
+With $H=-s/40$ the curvature through weight two is $s-9w/20$.
+The weight-two residual is consequently $-29w/20$, giving
+$-29w/960$ after division by $48$. This proves the expansion and the theorem.
+\hfill$\square$
+
+\begin{thebibliography}{9}
+\bibitem{BR}
+D.~Bao and C.~Robles,
+\emph{Ricci and flag curvatures in Finsler geometry},
+in A Sampler of Riemann--Finsler Geometry, MSRI Publications 50,
+Cambridge University Press, 2004, pp.~197--259.
+\bibitem{MZ}
+X.~Mo and L.~Zhou,
+\emph{The curvatures of spherically symmetric Finsler metrics in $\mathbb R^n$},
+arXiv:1202.4543v4 (2014).
+\bibitem{V}
+F.~F.~Villase\~nor,
+\emph{Schur theorem for the Ricci curvature of any weakly Landsberg Finsler metric},
+arXiv:2304.08933 (2023).
+\end{thebibliography}
+% Pre-submission draft: independent mathematical review and literature priority
+% audit are pending. Frozen mathematical reference: 3de67158d306d3c4b4d2587a39a4d608f847ba3f.
+\end{document}
