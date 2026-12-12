@@ -1,0 +1,159 @@
+\documentclass[10pt]{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1.1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diver}{\operatorname{div}}
+\title{A regular Finsler counterexample to the Ricci--Schur conjecture}
+\date{}
+\begin{document}
+\begin{abstract}
+We construct a reversible analytic Finsler metric on a ball in three dimensions
+with Einstein coefficient $|x|^2$. A choice of unequal weights makes the
+spherical equation triangular. A uniform bound on partial sums proves convergence.
+\end{abstract}
+\maketitle
+The Ricci version of Schur's question asks whether $\Ric=\lambda(x)F^2$
+forces $\lambda$ to be constant in dimension at least three. This holds for
+weakly Landsberg metrics \cite{V}. Mo and Zhou \cite[Proposition 5.2 and
+Remark 5.3]{MZ} give the spherical equation and discuss this question.
+We give the squared distance to the velocity line twice the weight
+of the squared projection onto it. This separates the leading term
+from the other derivatives.
+
+\begin{theorem}
+On a ball about $0$ in $\mathbb R^3$ there exists a positive, strongly
+convex, reversible real analytic Finsler metric on the entire slit tangent
+bundle satisfying $\Ric=|x|^2 F^2$.
+\end{theorem}
+
+\noindent\textbf{Construction.}
+Put $r=|y|$, $e=y/r$, $z=x\cdot e$, $X=x-ze$, $w=|X|^2$, $s=z^2$.
+Write $F^2=r^2 f$, $f=1+wH(w,s)$ and $R(f)=\Ric/r^2$.
+Use the four derivations
+\[
+ E=w\partial_w,\quad D=s\partial_s,\quad P=w\partial_s,\quad C=sE,
+ \qquad U=P-E,\qquad V=wD-C.
+\]
+Give $w,s$ weights $2,1$, respectively, and write $[\ ]_m$ for weight $m$.
+Starting with $H_{<0}=0$, successively append the polynomials
+\begin{equation}\label{rec}
+ H_m=\mathcal L^{-1}[R(g)-(w+s)g]_m,\qquad
+ g=1+wH_{<m},\quad H_{<m}=\sum_{k<m}H_k,
+\end{equation}
+where $\mathcal L=2(1+E)^2(1+D)(3+2D)$.
+Thus inversion simply divides $w^i s^j$ by $2(i+1)^2(j+1)(2j+3)$.
+Equivalently,
+\[
+ \mathcal L^{-1}b=\int_0^1\!\int_0^1
+ (-\log t)v(1-v)b(tw,v^2s)\,dv\,dt .
+\]
+We prove that $H=\sum H_m$ works. For orientation, the first terms by
+ordinary degree are $f=1-ws/20-29w^2/480+O((|w|+|s|)^3)$.
+
+\medskip\noindent\textbf{Curvature.}
+We derive the formula used in \eqref{rec}. Set
+\begin{align*}
+ \ell&=f_s-f_w=(U-1)H,\qquad T=f+(w-s)\ell+2V\ell,
+ \qquad \Delta=fT-ws\ell^2,\\
+ B&=\frac{f(f_s/2-f_w+D\ell)-s\ell f_s/2}{\Delta},
+ \qquad a=\frac{f_s/2-w\ell B}{f},\qquad J=4a-2B+2UB .
+\end{align*}
+Here $f_s=PH$, $f_w=(1+E)H$. The half-spray $G$ in
+$\ddot x+2G=0$ is $r^2(zae+BX)$. Indeed, with $L=F^2$ and
+$g_L=L_{yy}/2$, differentiation gives $L_y=2r(fe+z\ell X)$ and
+\[
+ 4g_L G=\partial_y(y\cdot L_x)-2L_x
+ =r^2\{2zf_s e+(2f_s-4f_w+4D\ell)X\}.
+\]
+In the orthonormal frame beginning with $e,X/\sqrt w$, the plane block
+of $g_L$ has diagonal $f,T$ and off-diagonal $z\sqrt w\ell$,
+giving the asserted spray by inversion.
+
+Write $A=za$ and $\delta=\partial_z-2z\partial_w$ in $(w,z)$ coordinates.
+For $v\perp e$, vertical variation gives $r\,de=v$, $r\,dz=X\cdot v$,
+$r\,dX=-(X\cdot v)e-zv$. Hence $G_y/r$ has plane block
+\[
+ \begin{pmatrix}2A&\sqrt w(\delta A-B)\\
+ 2\sqrt w B&A-zB+w\delta B\end{pmatrix}
+\]
+and third entry $A-zB$. Thus $\diver_yG=rzJ$ and
+$\diver_xG=r^2((1+2D)a+2EB+2B)$.
+Substitution in $\Ric=2\diver_xG-y\cdot\partial_x\diver_yG+
+2G\cdot\partial_y\diver_yG-\tr(G_y^2)$ gives
+\begin{align*}
+ R(f)={}&2(1+2D)a+4(1+E)B-(1+2D)J\\
+ &+2saJ+2B(w+2V)J-4sa^2-4B\big((w+2V)a-wB\big)\\
+ &-s(a-B+2UB)^2-s(a-B)^2 .
+\end{align*}
+All expressions extend through both axes wherever the denominators are nonzero.
+
+\medskip\noindent\textbf{Triangularity.}
+The derivations $E,D$ preserve weight and $P,C$ raise it by one.
+Keeping only operations that preserve weight on the input, $f,T,\Delta$
+reduce to $1$, $a$ to $0$, $B$ to $-(1+D)(1+E)H$ and $J$ to
+$-2(1+E)B$. Consequently the weight-preserving part of $R$ is
+$2(3+2D)(1+E)B=-\mathcal L H$.
+More explicitly, clear denominators in $R(f)-(w+s)f$ by multiplying
+by $(f\Delta)^4$, whose constant term is one. Indeed $a,B$ have common denominator
+$f\Delta$ and each derivative increases the denominator exponent by at most one.
+The equation becomes
+\[
+ \mathcal L H=N(H).
+\]
+After the product rule, every term of the polynomial $N$ contains
+a positive weight shift, from a factor $w,s$ or an occurrence of $P,C$.
+This proves \eqref{rec} and formal uniqueness.
+
+\medskip\noindent\textbf{Convergence.}
+Each factor involving $H$ in $N$ is a word applied to $H$ with at most
+two letters from $\{E,P\}$ and two from $\{D,C\}$. Indeed $\ell,f_w,f_s$
+use at most one letter of the first pair, and $T,B,a$ use at most one
+of each pair per factor. Forming $J$ and then $R$ adds at most one of each.
+Differentiating a reciprocal uses the same rule after clearing denominators.
+Derivatives hitting explicit monomials leave monomials or zero and preserve
+the stated total shift.
+
+For a series $b$, put
+\[
+ b^*(t)=\sum_{i,j\ge0}\frac{|b_{ij}|}{\binom{i+j}{i}}t^{2i+j},
+ \qquad Z=(\mathcal L H)^* .
+\]
+Vandermonde's inequality gives $(bc)^*\preceq b^*c^*$ coefficientwise.
+On a single monomial the factors multiplying its normalized coefficient
+under $E,P,D,C$ are respectively
+\[
+ i,\qquad i+1\ (j>0),\qquad j,\qquad
+ \frac{i(j+1)}{i+j+1}\le j+1
+\]
+(with zero for $P$ if $j=0$). Indices change by at most four along
+any word above. Thus for such a word $W$ of weight shift $d$,
+$(WH)^*\preceq 5^4 t^d Z$, since the divisor of $\mathcal L$ dominates
+$(i+1)^2(j+1)^2$.
+A term $c w^a s^b \prod_{k=1}^p W_k H$ contributes at most
+$|c| t^{2a+b+\sum_k d_k}(5^4 Z)^p$, with exponent of $t$ at least one.
+Summing gives
+$Z\preceq t Q(t,Z)$ for a polynomial $Q$ with nonnegative coefficients.
+For $Z_m$ the truncation through degree $m$ and $Z_{-1}=0$, positivity gives
+\[
+ Z_m(t)\le t Q(t,Z_{m-1}(t))\qquad(t\ge0).
+\]
+Fix $t>0$ so small that $tQ(t,1)\le1$. Inductively $Z_m(t)\le1$
+for every $m$. Hence for $|w|\le t^2/2$, $|s|\le t/2$ the absolute
+sum of $H$ is at most $Z(t)\le1$, since $\binom{i+j}i\le 2^{i+j}$.
+This proves convergence.
+
+Finally $f=\Delta=1$ at the origin, so the analytic identity solves
+the original equation. Since $0\le w,s\le |x|^2$, it holds for every
+$y\ne0$ on a common ball. There $f$ is positive after shrinking the ball.
+At $x=0$, $g_L=I$ for all unit $y$. Compactness of the unit sphere,
+continuity and zero-homogeneity of $g_L$ give strong convexity on a
+smaller ball. Reversibility follows from $s=z^2$. \hfill$\square$
+
+\begin{thebibliography}{9}
+\bibitem{MZ} X. Mo and L. Zhou, \emph{The curvatures of spherically
+symmetric Finsler metrics in $\mathbb R^n$}, arXiv:1202.4543.
+\bibitem{V} F. F. Villase\~nor, \emph{Schur theorem for the Ricci curvature of any weakly Landsberg Finsler metric}, arXiv:2304.08933.
+\end{thebibliography}
+\end{document}
