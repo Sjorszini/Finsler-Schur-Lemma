@@ -82,3 +82,8 @@ The [standalone paper](manuscripts/ricci-schur-majorant.tex) constructs the regu
 ## 12 December 2026 — Elementary convergence and geometric cross-check
 
 The [revised two-page proof](manuscripts/ricci-schur-elementary.tex) bounds the finite partial sums directly. No implicit function theorem is needed. The [Jacobi-field calculation](research/FINSler-RICCI-SCHUR-JACOBI.md) recovers the trace independently and checks the leading averaged Schur identity. The [axial summation note](research/FINSler-RICCI-SCHUR-AXIAL-LIMITS.md) proves the first normalized axial coefficient for Lambda(u)=u is non-Liouvillian and tests a different source with two rational coefficients. The [two-radical and fixed-shape note](research/FINSler-RICCI-SCHUR-TWO-RADICALS.md) records two more restricted obstructions. These limits leave open finite formulas in other classes. Independent human review is pending.
+
+
+## Canonical corrections following the attached-PDF audit
+
+The missing j summation in schur_publication_coordinate_audit.py and the extra factor aa in the quadratic-profile assertion in schur_simple_full_slit_axial_audit.py are now corrected in their original paths. Both scripts pass fresh execution. The divergent-series illustration in ricci-schur-heefer.tex now uses h=t+t²h′. The publication audit corrects its historical execution claim. These fixes do not alter the attached revised PDF's theorem or proof. No mathematical defect in that PDF was found during the adversarial audit, and independent human review remains pending.

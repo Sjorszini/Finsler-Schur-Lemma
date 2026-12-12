@@ -54,9 +54,7 @@ It shows genuine nonquadratic velocity dependence. The main metric is reversible
 
 A fresh local reconstruction of the archived scalar majorant script was executed with argument 12. It printed:
     All exact checks passed through total degree 12, after 24 iterations.
-All coefficient comparison assertions, fixed point equations, reduced Ricci identity, known low-order coefficients and the scalar radical identity passed. The two new coordinate/Literature scripts were executed separately and then combined into the repository reproduction script. In particular the arbitrary-jet check printed:
-    Mo-Zhou equation 2 R1+w R3 agrees identically for arbitrary a,B jets.
-The coordinate check printed exact agreement at all four points listed above. These checks are finite computational corroboration (except the arbitrary-jet polynomial identity), not an independent proof of analytic convergence. The convergence audit is the mathematical argument in section 3.
+All coefficient comparison assertions, fixed point equations, reduced Ricci identity, known low-order coefficients and the scalar radical identity passed. The earlier execution account does not establish that the archived combined coordinate script ran unchanged. The attached-document audit found an undefined j in the trace-square contraction. The canonical script has now been corrected to sum over both i and j and rerun successfully. The arbitrary-jet identity and all four exact Cartesian spray/Ricci comparisons pass after that correction. These computations corroborate the formulas. The convergence proof is the mathematical argument in section 3.
 
 ## 5. Literature and scope
 
@@ -73,6 +71,6 @@ The theorem directly answers the question discussed by Mo-Zhou under the convent
 
 A separate manuscript, ricci-schur-publication-draft.tex, adds an abstract, references, precise distinction between the two-homogeneous Ricci trace and Ric/F², the vertical Ricci tensor statement, and the leading nonquadratic term. The mathematical construction and majorant are unchanged. Author/affiliation details are left to the author; source is saved but the new draft was not compiled in this turn. The original frozen manuscript is retained.
 
-One minor error in the archived long exposition ricci-schur-heefer.tex, line 298, was identified: h=1+t²h' does not have a factorially divergent formal solution; its unique formal solution is h=1. The intended illustrative example is h=t+t²h', with formal coefficients h_n=(n-1)! for n>=1. This is unrelated to the convergence estimates and does not affect the frozen manuscript. Preserve the archive and use the correction in future expanded versions.
+A minor error in the earlier version of ricci-schur-heefer.tex was identified and is now corrected: h=1+t²h' does not have a factorially divergent formal solution; its unique formal solution is h=1. The intended illustrative example is h=t+t²h', with formal coefficients h_n=(n-1)! for n>=1. This is unrelated to the convergence estimates and does not affect the frozen manuscript. The corrected example is now in the canonical source; Git history preserves the previous version.
 
 Next: obtain an independent human referee-style audit, verify final bibliography and the inaccessible recent soliton article, then prepare the author-approved manuscript. No submission or external contact was made. No finite closed-form example was found and no further closed-form search was undertaken in this review turn.

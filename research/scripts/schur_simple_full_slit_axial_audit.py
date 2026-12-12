@@ -31,7 +31,7 @@ assert S.factor(e[2,2].subs({bb:2*aa**2/29,cc:155*aa**3/2523}))==4702*aa**3/841
 print('two-term radial residuals:',e)
 e=residuals(1+a*w+b*w*s+c*w*w)
 assert S.expand(e[1,1]-(-2*aa**2+29*bb-24*cc))==0
-assert S.expand(e[2,1]-2*aa*(aa**2-92*aa*bb+88*cc))==0
+assert S.expand(e[2,1]-2*aa*(aa**2-92*bb+88*cc))==0
 assert S.expand(e[2,2]-aa*(4*aa**2-9*bb-4*cc))==0
 assert S.factor(e[2,2].subs({bb:19*aa**2/43,cc:155*aa**2/344}))==-153*aa**3/86
 assert S.factor(e[3,1].subs({aa:0,cc:29*bb/24}))==241*bb**2/3

@@ -57,7 +57,7 @@ def check(x0,y0):
     N=[[G[i].diff(d[3+j])/2 for j in range(3)] for i in range(3)]
     trN=sum((N[i][i] for i in range(3)),R.zero)
     val=lambda p:p.get(zero,QQ.zero)
-    ric=sum(val(G[i].diff(d[i]))-val(y[i])*val(trN.diff(d[i]))+val(G[i])*val(trN.diff(d[3+i])) for i in range(3))-sum(val(N[i][j])*val(N[j][i]) for i in range(3))
+    ric=sum(val(G[i].diff(d[i]))-val(y[i])*val(trN.diff(d[i]))+val(G[i])*val(trN.diff(d[3+i])) for i in range(3))-sum(val(N[i][j])*val(N[j][i]) for i in range(3) for j in range(3))
     # Now compute the manuscript spray separately.
     ep=lambda p:W*p.diff(W)
     dp=lambda p:T*p.diff(T)
