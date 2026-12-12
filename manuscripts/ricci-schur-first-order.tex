@@ -1,0 +1,189 @@
+\documentclass[10pt]{amsart}
+\usepackage[a4paper,hmargin=0.88in,vmargin=0.8in]{geometry}
+\usepackage{amsmath,amssymb}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\J}{\mathcal J}
+\title{A regular Finsler Ricci--Schur counterexample\ by first-order integral iteration}
+\date{}
+\begin{document}
+\maketitle
+\begin{theorem}
+On a ball about $0$ in $\mathbb R^3$ there exists a positive, reversible, real
+analytic Finsler metric, strongly convex on the entire slit tangent bundle,
+satisfying $\Ric=|x|^2L$, where $L=F^2$.
+\end{theorem}
+The counterexample is given by a sequence of polynomials and three ordinary
+integral operators. In contrast to the fourth-order polynomial iteration,
+we separate the unknowns so that only first derivatives occur. The convergence
+proof needs two coefficient estimates and a uniform bound, without clearing
+denominators or invoking a functional-analytic existence theorem.
+
+\section{Geometric equations}
+For $y\ne0$ decompose $x$ along and perpendicular to the velocity:
+\[
+ r=|y|,\quad e=y/r,\quad z=x\cdot e,\quad X=x-ze,
+ \quad w=|X|^2,\quad s=z^2,\quad u=w+s=|x|^2.
+\]
+Seek $F=r\phi$, with $\phi=1+wH(w,s)$. Use the operators
+\[
+ E=w\partial_w,\quad D=s\partial_s,\quad P=w\partial_s,
+ \qquad A=E-P,\quad C=sA=sE-wD.
+\]
+The derivative $A$ is $w\partial_w$ at fixed $u$. Introduce $h=(1+A)H$,
+so $h=\phi_w-\phi_s$. For any analytic $H$, $F$ defines a regular Finsler
+norm on a sufficiently small ball: at $x=0$ the fundamental tensor is the
+identity for every unit velocity, and continuity and compactness give uniform
+strong convexity. Work first on $w,s>0$.
+
+In the convention $\ddot\gamma^i+G^i=0$, spherical symmetry and reversibility
+imply $G=2r^2(zae+BX)$ for functions $a,B$ of $w,s$.
+Along a geodesic, $\dot r=-2r^2za$, $\dot e=-2rBX$, $\dot w=4rzBw$ and
+$\dot s=2rz(1-2wB)$. Hence the derivative of a function of $w,s$ is
+$2rz\mathcal T$, where $\mathcal T=\partial_s+2BA$. Conservation of $F=r\phi$
+gives $a\phi=\mathcal T\phi$. Rotation invariance also gives the conserved
+angular momentum $x\times\bar\partial F$. Since
+$\bar\partial F=\phi e-2zhX$, its squared norm is $wM^2$, with $M=\phi+2sh$.
+Thus $\mathcal T M=-BM$. Using $A\phi=wh$, $As=-w$, these two conservation
+laws give
+\begin{equation}\label{spray}
+ a\phi=PH+2wBh,\qquad
+ B\big(\phi+2(s-w)h+4Ch\big)=-PH-2(1+D)h.
+\end{equation}
+Both coefficients are uniquely determined near zero because $\phi$ and the
+factor of $B$ are one there. No Hessian inversion is required.
+
+Put $Z=(1+A)B-a$. In these variables the reduced Ricci scalar $R=\Ric/r^2$ is
+\begin{equation}\label{ric}
+ R=2(3+2D)Z+4a+4PB+4wB(B-Z)
+       -2s\big[Z^2+2aZ+(B-Z-a)^2\big]+8BCZ.
+\end{equation}
+Here and below $BC$ means differentiation by $C$ followed by multiplication
+by $B$. For verification, set $N_i{}^j=\tfrac12\bar\partial_iG^j$.
+In the orthonormal frame beginning with $e,X/\sqrt w$, the matrix of $N/r$
+has plane block and transverse entry
+\[
+ \begin{pmatrix}2za&\sqrt w(a-B+2s(a_s-a_w))\\
+ 2\sqrt wB&z(B-a-2Z)\end{pmatrix},\qquad z(a-B).
+\]
+Indeed for a vertical variation $v\perp e$, $r\,de=v$, $r\,dz=X\cdot v$ and
+$r\,dX=-(X\cdot v)e-zv$; the first column follows from homogeneity.
+Consequently $\tr N=2rz(a-Z)$ and
+$\diver_xG/r^2=2a+4Da+4(Z+a+PB)$.
+The derivative of the trace along the geodesic, divided by $r^2$, is
+$2(1-2wB-2sa)(a-Z)+4(D+2BC)(a-Z)$, since $\dot z=r(1-2wB)$.
+The trace of the squared matrix, divided by $r^2$, is
+$4sa^2+4wB(a-B)-8BCa+s(B-a-2Z)^2+s(a-B)^2$.
+Substitute in $\Ric=\diver_xG-\frac{d}{d\tau}\tr N-\tr(N^2)$ to obtain
+\eqref{ric}; all derivatives of $a$ cancel. The identities extend through
+both exceptional directions by continuity.
+
+\section{Three integrals and a polynomial iteration}
+For a polynomial $b$ define
+\[
+ \J b=\int_0^1 b(tw,s+(1-t)w)\,dt,\quad
+ I_1 b=\int_0^1 b(w,ts)\,dt,\quad
+ I_3 b=\int_0^1 t^2 b(w,t^2s)\,dt.
+\]
+These are the inverses of $1+A$, $1+D$ and $3+2D$, respectively (differentiate
+under the integrals, or apply the monomial rule). They take polynomials to
+polynomials. With three polynomial unknowns $U,V,a$, define
+\begin{equation}\label{aux}
+ h=I_1U,\qquad Z=I_3V,\qquad H=\J h,\qquad B=\J(Z+a),\qquad \phi=1+wH.
+\end{equation}
+Start with $U=V=a=0$. Repeatedly replace this triple by the following one,
+computing the three lines in their displayed order:
+\begin{align}
+ a_+={}&PH+2wBh-wHa,\notag\\
+ V_+={}&\tfrac12 u\phi^2-2a_+-2PB-2wB(B-Z)\notag\\
+       &+s\big[Z^2+2aZ+(B-Z-a)^2\big]-4BCZ,\notag\\
+ U_+={}&-\tfrac12\big[\J(I_3 V_++a_+)+PH
+                 +B(wH+2(s-w)h+4Ch)\big].\label{step}
+\end{align}
+Only first derivatives occur. At a fixed point, \eqref{step} is exactly
+\eqref{spray} together with $R=u\phi^2$ in \eqref{ric}, because
+$U=(1+D)h$ and $V=(3+2D)Z$. We prove that the iteration converges to such a
+point. For orientation its norm profile begins
+$\phi=1-ws/40-29w^2/960+O((|w|+|s|)^3)$.
+
+\section{Elementary convergence}
+Give $w^is^j$ weight $2i+j$. The three integrals never lower weight, as is
+immediate by expanding their monomial inputs. The operators $P,C$ strictly
+increase weight, whereas $E,D$ preserve it. In \eqref{step}, every old-data
+term contains an explicit factor $w$ or $s$, or one of $P,C$; the terms
+with $a_+,V_+$ already have the same strict increase by the preceding lines.
+Thus if two triples agree in weights below $m$, their updates agree in
+weights below $m+1$. The first iterate has positive weight.
+Inductively each coefficient of the iterates stops changing after finitely
+many steps.
+
+For a polynomial $b=\sum b_{ij}w^is^j$ and $0<t\le1/2$ put
+\[
+ |b|_t=\sum_{i,j}\frac{|b_{ij}|}{\binom{i+j}{i}}t^{2i+j}.
+\]
+Counting subsets of disjoint sets gives
+$\binom{i+j}{i}\binom{k+l}{k}\le\binom{i+j+k+l}{i+k}$, hence
+$|bc|_t\le|b|_t|c|_t$. Two elementary inequalities are enough:
+\begin{equation}\label{estimates}
+ |Pb|_t\le t|(1+E)b|_t,\qquad
+ |Cb|_t\le(t+t^2)|(1+D)b|_t.
+\end{equation}
+Indeed on the normalized coefficient of $w^is^j$, $P$ multiplies by
+$t(i+1)$ if $j>0$ (zero otherwise), and $sE$ multiplies by
+$t i(j+1)/(i+j+1)\le t(j+1)$. The other part $wD$ of $C$ costs at most
+$t^2j$. Summation proves \eqref{estimates}.
+
+Since $(1+E)\J b=b+P\J b$, the first inequality gives
+\[
+ |\J b|_t\le \frac{|b|_t}{1-t},\qquad
+ |P\J b|_t\le \frac{t|b|_t}{1-t}.
+\]
+The monomial multipliers of $I_1,I_3$ are $1/(j+1),1/(2j+3)$. Therefore
+$|I_k b|_t\le |b|_t$ and $|(1+D)I_k b|_t\le |b|_t$ for $k=1,3$.
+By the second inequality, $|CI_k b|_t\le(t+t^2)|b|_t$.
+These are all the integral and derivative estimates needed.
+
+Suppose $|U|_t,|V|_t,|a|_t\le1$. Then \eqref{aux} and the preceding estimates
+bound $h,Z,H,B,\phi$ uniformly, independently of the polynomials and of
+$t\le1/2$. Moreover $PH,PB,Ch,CZ$ have norm bounded by a constant times $t$.
+Since $|w|_t=t^2$ and $|s|_t=t$, each line of \eqref{step}, successively,
+has norm at most a constant times $t$, uniformly on these triples.
+Consequently there is a fixed finite $c$ such that
+\[
+ \max(|U|_t,|V|_t,|a|_t)\le1
+ \quad\Longrightarrow\quad
+ \max(|U_+|_t,|V_+|_t,|a_+|_t)\le ct.
+\]
+Choose $t>0$ with $ct\le1$ and $t\le1/2$. All iterates starting at zero obey
+the uniform bound one. Coefficient stabilization shows that every finite
+partial sum of the limit series obeys the same bound.
+
+Because $\binom{i+j}{i}\le2^{i+j}$, the three limit series converge
+absolutely for $|w|\le t^2/2$, $|s|\le t/2$. The same holds for $H$ and $B$
+by the bounds for $\J,I_k$. On any smaller rectangle with both radii
+multiplied by a fixed $0<\eta<1$, their tails and derivatives converge
+uniformly: each index factor from a derivative is absorbed by geometric
+decay on a still smaller rectangle. The coefficient identities of
+\eqref{aux}--\eqref{step} therefore hold as analytic identities, including
+the first-order derivatives. No conclusion is inferred merely from
+finite-order vanishing of the residual.
+
+Finally $F=r(1+wH)$ is positive and strongly convex on a sufficiently small
+common base ball by the compactness argument in Section 1. The constructed
+$a,B$ are its spray coefficients by \eqref{spray}, whose two denominators
+are nonzero near zero. Equation \eqref{ric} and the fixed point equations
+give $\Ric=u r^2\phi^2=|x|^2L$ for every nonzero $y$, since
+$0\le w,s\le|x|^2$. The metric is analytic on the entire slit and reversible
+because it depends on $y$ through $r,w,s$. This proves the theorem.
+\hfill$\square$
+
+\medskip\noindent\textit{Status.} This constructs the same normalized local
+counterexample as the earlier polynomial iteration, but replaces its
+fourth-order equation and denominator clearing by first-order integral
+updates. Binomial coefficient normalization remains. The equations were
+checked by exact rational computation through weight 20 and the curvature
+identity for arbitrary jets. No finite closed form or independent expert
+review is claimed.
+\end{document}
