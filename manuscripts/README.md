@@ -1,5 +1,15 @@
 # Manuscript archive
 
+## Preferred full-slit manuscript and publication draft (12 December 2026)
+
+- [Frozen scalar-majorant proof](ricci-schur-scalar-majorant.tex), commit `3de67158d306d3c4b4d2587a39a4d608f847ba3f`: preferred complete mathematical proof.
+- [Publication draft](ricci-schur-publication-draft.tex): separate editorial version with abstract, context, precise Ricci normalization, leading nonquadratic term and bibliography. Author details, compilation of this draft and independent mathematical review remain pending.
+- [First-order integral proof](ricci-schur-first-order.tex) and [polynomial iteration proof](ricci-schur-polynomial.tex): alternative proofs of the same normalized solution.
+- [Pre-submission audit](../research/FINSler-RICCI-SCHUR-PUBLICATION-AUDIT.md) and [strategy](../research/RESEARCH-STRATEGY-2026-12-12.md).
+
+The new LaTeX sources are archived; the compiled PDFs delivered in chat are not presumed uploaded to GitHub. Do not equate exact symbolic checks with independent human review.
+
+
 The author's original uploaded manuscript is **The Ricci–Schur lemma fails for conic Randers metrics**, three pages, received 10 December 2026.
 
 - Original filename: `ricci-schur-conic(1).pdf`
