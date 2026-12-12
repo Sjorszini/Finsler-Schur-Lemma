@@ -64,3 +64,8 @@ All research notes and dated handoffs are retained in [research/](research/); Py
 Convention: canonical half-spray xddot+2G=0, fundamental tensor g_L=(1/2)L_yy, Ric the two-homogeneous trace of spray curvature. The author's manuscript uses the full spray xddot+G=0; convert factors of two when importing equations. Keep the distinction between F and L=F² and the sign reversal of L in indefinite signature.
 
 Update this root handoff and README whenever a substantial new result changes the research direction. Preserve detailed dated handoffs, proofs and scripts.
+
+
+## 12 December 2026 — Short full-slit proof
+
+The [standalone paper](manuscripts/ricci-schur-majorant.tex) constructs the regular dimension-three example with Einstein coefficient |x|² by recursive quadrature. Unequal weights make the leading equation diagonal and a scalar majorant proves convergence. See the [audit and reproduction notes](research/FINSler-RICCI-SCHUR-MAJORANT-AUDIT.md) for the comparison with the earlier proof, corrected axial assertion and new checks. A [separate obstruction](research/FINSler-RICCI-SCHUR-DUAL-RATIONAL.md) excludes rational squared radial momentum graphs in the reversible spherical class. A finite elementary formula and independent human review remain open.

@@ -97,3 +97,8 @@ Find the simplest exact nonlinear counterexample to Ric_L = lambda(x)L with nonc
 - [Symbolic audit scripts](research/scripts/)
 
 The earlier conic counterexamples are not full-slit regular; the new spherical construction addresses full-slit regularity in positive signature on a local base ball. No elementary closed form or global completeness is claimed. Literature priority is not established, and the mathematical derivations and symbolic checks are not Lean formalizations. The original source is [LeanProject at the migration snapshot](https://github.com/Sjorszini/LeanProject/tree/0cba675bfd43afea3f2be5dc2e0c0e78801e40a5). Unrelated Einstein–Killing and Pfeifer–Wohlfarth research remains there.
+
+
+## 12 December 2026 — Short full-slit proof
+
+The [standalone paper](manuscripts/ricci-schur-majorant.tex) constructs the regular dimension-three example with Einstein coefficient |x|² by recursive quadrature. Unequal weights make the leading equation diagonal and a scalar majorant proves convergence. See the [audit and reproduction notes](research/FINSler-RICCI-SCHUR-MAJORANT-AUDIT.md) for the comparison with the earlier proof, corrected axial assertion and new checks. A [separate obstruction](research/FINSler-RICCI-SCHUR-DUAL-RATIONAL.md) excludes rational squared radial momentum graphs in the reversible spherical class. A finite elementary formula and independent human review remain open.
