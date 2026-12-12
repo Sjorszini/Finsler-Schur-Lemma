@@ -35,3 +35,7 @@ Source blob `9b5e3d5ac0f3f3ee57ef9976e63ddd00285e9976` matches the locally compi
 
 Latest exposition revision: the abstract, introduction, and post-corollary discussion explicitly stress that the strict Bao–Robles bound is sharp. Their strong-convexity criterion in §2.1.2, p. 218, and Schur lemma (Lemma 11, p. 242) were checked directly. The strict norm inequality <1 cannot be replaced by <=1 in the conic setting. Mathematical content and proof unchanged.
 Source blob `2cd0a56a5008a739b3ee4aab50b278205f56006a` matches the locally compiled four-page PDF; PDF not uploaded to GitHub.
+
+## Full-slit proof in thesis notation
+
+[ricci-schur-heefer.tex](ricci-schur-heefer.tex) is the expanded, 12-page elementary proof of the regular full-slit counterexample, using Heefer's thesis conventions for $G^i$, $N_i^j$, and the Ricci contraction. It includes a geometric diagram, the spray calculation, coefficient recursion, and a bounded-partial-sums convergence proof. Source blob `7efc552da21b5eba09d04cf2ab8f058a175c7bfc` matches the locally compiled LaTeX source byte for byte. Compile with `latexmk -pdf ricci-schur-heefer.tex` (or run `pdflatex` twice). The compiled binary PDF was not transferred to GitHub. Independent expert review remains pending.
