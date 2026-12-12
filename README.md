@@ -1,5 +1,16 @@
 # Finsler Ricci–Schur research
 
+## Current priority — full-slit paper and review (12 December 2026)
+
+**Preferred mathematical proof:** [frozen scalar-majorant manuscript](manuscripts/ricci-schur-scalar-majorant.tex) (commit `3de67158d306d3c4b4d2587a39a4d608f847ba3f`). A local reversible real analytic Finsler norm regular on the whole slit in dimension three satisfies Ric = |x|² F². A single scalar recursion specifies the metric; three elementary integrals and a scalar majorant prove convergence. No finite closed form is claimed.
+
+**[Publication draft](manuscripts/ricci-schur-publication-draft.tex)** — separate author-review source with introduction, normalization, references and the leading nonquadratic term. **[Pre-submission audit](research/FINSler-RICCI-SCHUR-PUBLICATION-AUDIT.md)** records the line-by-line checks, exact direct-coordinate tests including the axes and center, arbitrary-jet agreement with Mo–Zhou, and literature limitations. No independent human review or exhaustive priority check yet.
+
+**[Research strategy](research/RESEARCH-STRATEGY-2026-12-12.md)**: freeze the mathematical proof, pause further speculative simplification, and prioritize independent verification and paper preparation. The final closed-form search gave a [closed-one-form projective obstruction](research/FINSler-RICCI-SCHUR-CLOSED-ONE-FORM-RIGIDITY.md), not a new elementary counterexample.
+
+The older sections below are historical records, superseded for the current full-slit project by this section. The conic Randers manuscript is a separate project.
+
+
 Research on the Ricci–Schur question: full-slit positive-definite analytic counterexamples, conic explicit examples, and rigidity results.
 
 ## Current manuscript draft (10 December 2026)
