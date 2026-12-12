@@ -1,0 +1,446 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\RR}{\mathbb R}
+\title{A regular Ricci--Schur counterexample\\An elementary proof with explanations}
+\date{}
+\begin{document}
+\maketitle
+
+We construct a Finsler metric on a small ball about the origin in $\RR^3$ for which
+\[
+ \Ric(x,y)=|x|^2 F(x,y)^2.
+\]
+The metric is positive and strongly convex for every nonzero tangent vector.
+The construction uses a power series. The main work is to prove that this series
+converges. We give that argument using estimates on coefficients and bounded
+partial sums. No theorem about infinite-dimensional spaces is needed.
+
+This is an expanded exposition of the construction in the accompanying research
+notes. The convergence argument below is part of the proof. A finite truncation
+of the displayed series alone would not give an Einstein metric. Independent
+expert review of the construction remains pending.
+
+\begin{theorem}
+There is a connected open ball $M$ about $0$ in $\RR^3$ and a reversible,
+real-analytic Finsler metric $F$ on $TM\setminus 0$ such that its fundamental
+tensor is positive definite everywhere and
+\[
+ \Ric(x,y)=|x|^2 F(x,y)^2.
+\]
+In particular the Einstein coefficient is nonconstant.
+\end{theorem}
+
+\section{The geometric choice of unknown}
+All scalar products and norms used in the construction are Euclidean. For
+$y\ne0$ decompose $x$ into its component along $y$ and its orthogonal component,
+\[
+ r=|y|,\qquad e=\frac yr,\qquad z=x\cdot e,\qquad
+ X=x-ze,\qquad s=z^2,\qquad w=|X|^2.
+\]
+Thus $w+s=|x|^2$. The variable $s$ measures how much of $x$ points along the
+velocity, and $w$ measures how much is perpendicular to it. Both are unchanged
+when $y$ is multiplied by a nonzero scalar.
+
+We seek the squared metric in the form
+\begin{equation}\label{metric}
+ L(x,y)=F(x,y)^2=r^2 f(w,s),\qquad f(w,s)=1+wH(w,s).
+\end{equation}
+Here $H$ is an analytic function of two variables near $(0,0)$, to be constructed.
+This form makes $L$ two-homogeneous and reversible automatically. It also gives
+$f(0,s)=1$. Geometrically, the metric agrees with the Euclidean metric on radial
+velocities. Its angular derivatives can still be non-Euclidean there, so this
+normalization does not force the curvature to vanish.
+
+The analytic function will initially be constructed for small independent real
+or complex $w,s$. Its geometric values satisfy $w,s\ge0$. Since both are at most
+$|x|^2$, one small base ball will place \emph{all} velocity directions within
+the convergence domain.
+
+\section{Computing the spray and its trace curvature}
+We use the convention $\ddot x^i+2G^i(x,\dot x)=0$. Thus
+\[
+ g_{ij}=\frac12 L_{y^i y^j},\qquad
+ 4g_{ij}G^j=L_{x^k y^i}y^k-L_{x^i}.
+\]
+The Ricci scalar in the theorem is the two-homogeneous trace
+\begin{equation}\label{ricdef}
+ \Ric=2\diver_xG-y\cdot\partial_x\diver_yG
+       +2G\cdot\partial_y\diver_yG-\tr((G_y)^2).
+\end{equation}
+We record the calculation in enough detail to check the reduction directly.
+All subscripts $w,s$ below mean partial derivatives with the other variable fixed.
+
+Put
+\[
+ \ell=f_s-f_w,\qquad
+ T=f+(w-s)\ell+2ws(\ell_s-\ell_w),\qquad
+ \Delta=fT-ws\ell^2.
+\]
+For $w>0$, take an orthonormal frame beginning with $e,X/\sqrt w$. Direct vertical
+differentiation gives
+\begin{equation}\label{tensor}
+ g=\begin{pmatrix}
+ f&z\sqrt w\ell&0\\
+ z\sqrt w\ell&T&0\\
+ 0&0&f-s\ell
+ \end{pmatrix}.
+\end{equation}
+To see the differentiation, if $v\perp e$ is a variation of $y$, then
+\[
+ dr=0,\qquad de=\frac vr,\qquad dz=\frac{X\cdot v}{r},\qquad
+ dX=-\frac{(X\cdot v)e+zv}{r}.
+\]
+In particular $ds=2z(X\cdot v)/r$ and $dw=-ds$. These identities first give
+$L_y=2r(fe+z\ell X)$ and then the matrix above. Radial variations of $y$ give
+its first column by homogeneity.
+
+At fixed $y$ one has $y\cdot L_x=2r^3 zf_s$. Hence the spray equation becomes
+\[
+ 4gG=r^2\{2zf_s e+(2f_s-4f_w+4s(f_{ss}-f_{sw}))X\}.
+\]
+Inverting the two by two block in \eqref{tensor} yields
+\begin{equation}\label{spray}
+ G=r^2(zae+BX),
+ \quad
+ B=\frac{f(f_s/2-f_w+s\ell_s)-s\ell f_s/2}{\Delta},
+ \quad a=\frac{f_s/2-w\ell B}{f}.
+\end{equation}
+For example the first row of the equation says $fa+w\ell B=f_s/2$.
+The second row then gives the displayed $B$. Near the Euclidean profile $f=1$
+both denominators are nonzero and $a=B=0$ at the Euclidean profile.
+
+We next calculate the four terms in \eqref{ricdef}. Temporarily use $w,z$ as
+independent variables and write
+\[
+ A=za,\qquad \delta=\partial_z-2z\partial_w.
+\]
+Here $\partial_z$ keeps $w$ fixed. The combination $\delta$ describes angular
+variation at fixed $x$. For a function of $w,s=z^2$ it acts as
+$2z(\partial_s-\partial_w)$. The vertical derivative $G_y/r$ has plane block
+\[
+ \begin{pmatrix}
+ 2A&\sqrt w(\delta A-B)\\
+ 2\sqrt w B&A-zB+w\delta B
+ \end{pmatrix}
+\]
+and third diagonal entry $A-zB$. Define
+\[
+ J=4a-2B+2w(B_s-B_w).
+\]
+Taking the trace and the base divergence gives
+\[
+ \diver_yG=rzJ,\qquad
+ \frac{\diver_xG}{r^2}=a+2sa_s+2wB_w+2B.
+\]
+At fixed $y$, differentiation along $y$ changes $z$ with speed $r$ and leaves
+$w$ fixed. This proves
+\[
+ \frac{y\cdot\partial_x\diver_yG}{r^2}=J+2sJ_s.
+\]
+The radial and angular components of $G$ give, respectively,
+\[
+ \frac{G\cdot\partial_y\diver_yG}{r^2}
+ =saJ+wB\{J+2s(J_s-J_w)\}.
+\]
+Finally square the block matrix above and add the third entry squared. We obtain
+\begin{align}
+ R(f):=\frac{\Ric}{r^2}
+ ={}&2(a+2sa_s+2wB_w+2B)-J-2sJ_s\notag\\
+ &+2saJ+2wB\{J+2s(J_s-J_w)\}-4sa^2\notag\\
+ &-4wB\{a+2s(a_s-a_w)-B\}\notag\\
+ &-s\{a-B+2w(B_s-B_w)\}^2-s(a-B)^2.\label{ric}
+\end{align}
+This identity was derived with a convenient frame when $w>0$. The final
+expressions have no division by $w$ or $s$, so they extend through the radial
+and orthogonal directions wherever $f\Delta\ne0$.
+Our equation is now simply
+\begin{equation}\label{einstein}
+ R(1+wH)=(w+s)(1+wH).
+\end{equation}
+
+\section{Why the coefficients can be found one at a time}
+There is a useful way to order the coefficients that makes \eqref{einstein}
+easy to solve formally. Give $w$ weight two and $s$ weight one. Thus
+$w^i s^j$ has weight $2i+j$. For instance the weights of $1,s,w,s^2,ws$
+are $0,1,2,2,3$.
+This ordering is a device for the calculation and imposes no extra geometric
+condition.
+
+Introduce four elementary differential operators,
+\[
+ E=w\partial_w,\qquad D=s\partial_s,\qquad
+ P=w\partial_s,\qquad C=sw\partial_w.
+\]
+Their actions on a monomial are
+\[
+ E(w^i s^j)=i w^i s^j,\quad D(w^i s^j)=j w^i s^j,
+ \quad P(w^i s^j)=j w^{i+1}s^{j-1},\quad
+ C(w^i s^j)=i w^i s^{j+1}.
+\]
+Thus $E,D$ preserve weight and $P,C$ increase it by one. Multiplication by $w$
+or $s$ increases weight by two or one. Set $U=P-E$ and $V=wD-C$. The formulas
+for the metric and spray become
+\begin{align*}
+ f_s&=PH,&f_w&=(1+E)H,&\ell&=(P-E-1)H,\\
+ T&=f+(w-s)\ell+2V\ell,&
+ \Delta&=fT-ws\ell^2,\\
+ B&=\{f(f_s/2-f_w+D\ell)-s\ell f_s/2\}/\Delta,&
+ a&=(f_s/2-w\ell B)/f,& J&=4a-2B+2UB.
+\end{align*}
+In this notation \eqref{ric} reads
+\begin{align*}
+ R(f)={}&2(1+2D)a+4(1+E)B-(1+2D)J\\
+ &+2saJ+2B(w+2V)J-4sa^2-4B\{(w+2V)a-wB\}\\
+ &-s(a-B+2UB)^2-s(a-B)^2.
+\end{align*}
+In such expressions $w+2V$ means multiplication by $w$ plus twice the operator
+$V$.
+
+Suppose a new term of $H$ has weight $m$. Which terms can make it contribute
+at weight exactly $m$ in the equation? An explicit factor $w,s$, or an application
+of $P,C$, would increase that weight and can be discarded for this question.
+Consequently the weight-preserving portions of the expressions are
+\[
+ f,T,\Delta\longmapsto1,\qquad a\longmapsto0,\qquad
+ B\longmapsto B_0=-(1+D)(1+E)H,\qquad J\longmapsto-2(1+E)B_0.
+\]
+Every quadratic spray term has an explicit positive weight factor. The portion
+of $R$ that preserves weight is therefore
+\[
+ 4(1+E)B_0+2(1+2D)(1+E)B_0
+ =-2(1+E)^2(1+D)(3+2D)H.
+\]
+Write
+\begin{equation}\label{operator}
+ \mathcal L=2(1+E)^2(1+D)(3+2D),\qquad
+ d_{ij}=2(i+1)^2(j+1)(2j+3).
+\end{equation}
+Then $\mathcal L(w^i s^j)=d_{ij}w^i s^j$, and every $d_{ij}$ is strictly positive.
+
+Now construct $H=H_0+H_1+\cdots$, where $H_m$ is a polynomial of weight $m$.
+If $H_0,\ldots,H_{m-1}$ are known, set $g=1+w\sum_{k<m}H_k$ and compute the
+weight $m$ part of $R(g)-(w+s)g$. Divide each of its coefficients by $d_{ij}$,
+keeping its monomial. The resulting polynomial is $H_m$. Indeed adding $H_m$
+changes the residual at that weight by exactly $-\mathcal L H_m$.
+
+Formal inversion of $f$ and $\Delta$ in this procedure is legitimate because
+their constant terms are one. A coefficient of a given weight uses only
+finitely many earlier coefficients. The construction therefore determines a
+unique formal series, before convergence is considered.
+
+For the first coefficients the procedure gives
+\[
+ H_0=0,\qquad H_1=-s/20,\qquad
+ H_2=-29w/480,
+\]
+so $f=1-ws/20-29w^2/480+\cdots$. One can also check these numbers using the
+linearized trace. It maps $ws$ to $-20s+9w$ and $w^2$ to $-24w$. Their displayed
+combination maps to $w+s$.
+The division operation itself has an elementary integral representation,
+\[
+ \mathcal L^{-1}b(w,s)=\int_0^1\!\int_0^1
+ (-\log t)v(1-v)b(tw,v^2s)\,dv\,dt,
+\]
+since the two integrals on $w^i s^j$ give
+$1/(i+1)^2$ and $1/((2j+2)(2j+3))$.
+
+\section{The derivative count needed for convergence}
+We must prevent differentiations from making the coefficients grow too fast.
+The factors $d_{ij}$ in \eqref{operator} will compensate for that growth.
+First we explain precisely which derivatives occur.
+
+Clear denominators in \eqref{einstein} by multiplying by $(f\Delta)^4$.
+This exponent suffices because $a,B$ have common denominator $f\Delta$,
+$J$ has denominator dividing $(f\Delta)^2$, and a derivative of $J$ has
+denominator dividing $(f\Delta)^3$. The products and squares in the trace
+require at most the fourth power. No division remains after the product rule
+is applied. The resulting equation can be written
+\begin{equation}\label{polyeq}
+ \mathcal L H=N(H).
+\end{equation}
+Here $N$ is a \emph{finite} sum of products of monomials in $w,s$ and derivatives
+of $H$. Each term increases the total weight of its inputs by at least one.
+This follows from the preceding leading-term calculation and the fact that
+$f\Delta-1$ increases weight. The source term $w+s$ also has positive weight.
+
+More specifically, each term of $N$ has the form
+\begin{equation}\label{term}
+ c w^a s^b (W_1H)\cdots(W_pH).
+\end{equation}
+A $W_k$ means a composition of operators chosen from $E,P,D,C$, allowing the
+identity. Each such composition has at most two operators from $E,P$ and at
+most two from $D,C$. We justify this finite derivative count explicitly.
+
+The functions $f_w,f_s,\ell$ use at most one operator from $E,P$ on any copy
+of $H$. In $T,\Delta$ and the numerators for $a,B$, one additional operator
+from $D,C$ suffices. Products do not add derivatives to an individual copy
+of $H$. Forming $J$ adds at most one operator from $E,P$.
+The remaining derivatives in $R$ are $Da,EB,DJ,Ua,VJ,Va,UB$.
+The longest paths are $DJ$ and $VJ$, which add one operator from $D,C$
+after the operator used to form $J$. The paths $EB$ and $Ua$ only add
+one from $E,P$. Thus the stated two-and-two bound holds on every copy.
+Differentiating a reciprocal produces products of derivatives of its
+denominator, with the same bound on each factor after clearing denominators.
+
+An operator hitting an explicit monomial has no adverse effect. For example,
+$P(w^a s^b)=b w^{a+1}s^{b-1}$ is zero if $b=0$ and otherwise is again a monomial
+with nonnegative exponents. The total increase in weight is preserved by the
+product rule. Thus if $d_k$ is the number of $P,C$ in $W_k$, every term
+\eqref{term} satisfies
+\begin{equation}\label{shift}
+ 2a+b+d_1+\cdots+d_p\ge1.
+\end{equation}
+This is the only structural information about the large polynomial $N$ that
+we need. Expanding it completely would add many terms without changing the
+estimate.
+
+\section{An elementary bound for all the coefficients}
+We now use a convenient rescaling of coefficients. For a formal series
+$b=\sum b_{ij}w^i s^j$ define the one-variable series with nonnegative coefficients
+\[
+ b^*(t)=\sum_{i,j\ge0}\frac{|b_{ij}|}{\binom{i+j}{i}}t^{2i+j}.
+\]
+At this stage $t$ is a bookkeeping symbol, with no assertion of convergence.
+Write $A\preceq B$ when every coefficient of $A$ is at most the corresponding
+coefficient of $B$. Finally put
+\[
+ Z=(\mathcal L H)^*.
+\]
+The coefficients of $Z$ are the absolute coefficients of $H$ multiplied by
+$d_{ij}$ and divided by the binomial coefficient. Three elementary observations
+will prove convergence.
+
+\subsection*{Multiplication does not enlarge these rescaled coefficients}
+For nonnegative indices,
+\[
+ \binom{i+j}{i}\binom{k+l}{k}\le
+ \binom{i+j+k+l}{i+k}.
+\]
+One way to see this is to count subsets of size $i+k$ in two disjoint sets of
+sizes $i+j$ and $k+l$. Those selecting exactly $i$ elements from the first
+set form only part of all such subsets. Apply this inequality to each product
+of two monomials and then use the triangle inequality for their sums. It gives
+\begin{equation}\label{product}
+ (bc)^*\preceq b^*c^*.
+\end{equation}
+Multiplication by $w^a s^b$ is consequently bounded by $t^{2a+b}$ in this
+notation, since the rescaled coefficient of that monomial is at most one.
+
+\subsection*{The divisor compensates for every differentiation}
+For $E$ and $D$ the rescaled coefficient is multiplied by $i$ and $j$.
+For $P$, when $j>0$, the multiplier is
+\[
+ j\frac{\binom{i+j}{i}}{\binom{i+j}{i+1}}=i+1.
+\]
+For $C$ it is
+\[
+ i\frac{\binom{i+j}{i}}{\binom{i+j+1}{i}}=
+ \frac{i(j+1)}{i+j+1}\le j+1.
+\]
+Thus $E,P$ cost at most an $i+1$ factor, whereas $D,C$ cost at most a $j+1$
+factor. The $P$ term is zero at $j=0$, so no negative exponent is introduced.
+
+Along any of the compositions $W$ above there are at most four operations.
+The indices can change by at most four. Each factor of the first kind is
+therefore at most $5(i+1)$, measured at the original indices, and each factor
+of the second kind at most $5(j+1)$. There are at most two of either kind.
+Since
+\[
+ d_{ij}\ge(i+1)^2(j+1)^2,
+\]
+we obtain, for a composition of weight increase $d$,
+\begin{equation}\label{wordbound}
+ (WH)^*\preceq 5^4 t^d Z.
+\end{equation}
+The generous constant $5^4$ covers compositions of fewer than four operators
+as well. The bound also covers the identity operator.
+
+\subsection*{A bound on finite partial sums proves convergence}
+Apply \eqref{product} and \eqref{wordbound} to \eqref{term}. Its contribution is
+at most
+\[
+ |c|\,t^{2a+b+d_1+\cdots+d_p}(5^4Z)^p.
+\]
+By \eqref{shift} this contains a factor $t$. There are finitely many terms,
+so \eqref{polyeq} implies
+\begin{equation}\label{majorant}
+ Z\preceq t Q(t,Z)
+\end{equation}
+for some polynomial $Q$ in two variables with nonnegative, finite coefficients.
+This statement only uses addition and multiplication of formal series.
+The value of the coefficients of $Q$ is irrelevant to existence of a small
+convergence neighborhood.
+
+Here is the entire convergence step. Let $Z_m$ contain the coefficients of $Z$
+through degree $m$, and put $Z_{-1}=0$. Because of the factor $t$ in
+\eqref{majorant}, coefficients through degree $m$ on the right depend only on
+$Z_{m-1}$. Positivity of every coefficient gives, for any real $t\ge0$,
+\[
+ Z_m(t)\le tQ(t,Z_{m-1}(t)).
+\]
+Choose a single $t_0>0$ so small that $t_0Q(t_0,1)\le1$. This is possible
+because $Q$ is a polynomial and $tQ(t,1)$ tends to zero as $t$ tends to zero.
+Induction now gives $Z_m(t_0)\le1$ for every $m$. The partial sums increase
+and are bounded, hence $Z(t_0)$ converges and is at most one.
+
+To return to two variables, use $\binom{i+j}{i}\le2^{i+j}$ and $d_{ij}\ge1$.
+For $|w|\le t_0^2/2$ and $|s|\le t_0/2$,
+\[
+ \sum |H_{ij}|\,|w|^i|s|^j
+ \le \sum \frac{|H_{ij}|}{\binom{i+j}{i}}t_0^{2i+j}
+ \le Z(t_0)\le1.
+\]
+Thus $H$ converges absolutely on a neighborhood of the origin.
+On any smaller rectangle all derivatives converge too. Indeed differentiating
+multiplies a coefficient by a fixed power of its indices, while reducing the
+rectangle multiplies it by a geometric factor $q^{i+j}$ with $0<q<1$.
+The numbers $(i+j)^k q^{i+j}$ are bounded for each fixed $k$. This also
+justifies all termwise differentiations used in the equation. The resulting
+function is real analytic.
+
+\section{Returning to the metric and the exact equation}
+We have constructed convergent coefficients solving \eqref{polyeq} to every
+order. The sums and products in that polynomial identity converge, so it is
+an actual equality of analytic functions. At the origin $f=\Delta=1$.
+Continuity permits us to shrink the rectangle so $f\Delta\ne0$ there.
+Dividing by the factor used to clear denominators proves \eqref{einstein}
+exactly on that rectangle.
+
+Choose a base radius $\rho>0$ sufficiently small that all points with
+$0\le w,s\le\rho^2$ lie in this rectangle. For every $|x|<\rho$ and $y\ne0$
+our invariants satisfy these inequalities. Formula \eqref{metric} is therefore
+analytic on the entire slit tangent bundle of the ball. In Cartesian coordinates
+$w,s$ involve only division by $|y|^2$, which is harmless when $y\ne0$.
+The temporary frame $X/\sqrt w$ is unnecessary for this assertion.
+
+At $x=0$ the function $L$ equals $|y|^2$, so $g(0,y)=I$ for every $y\ne0$.
+Consider unit velocities $|y|=1$. The matrix $g(x,y)$ varies continuously and
+the unit sphere is compact. It follows that, after decreasing $\rho$, all its
+eigenvalues are greater than $1/2$ simultaneously for $|x|<\rho$, $|y|=1$.
+For clarity, one can cover the unit sphere by finitely many neighborhoods on
+which $\|g-I\|<1/2$, and take the smallest of the corresponding base radii.
+The tensor is zero-homogeneous in $y$, so the same positive definiteness holds
+for every nonzero velocity. Euler's identity gives $L=g_y(y,y)>0$.
+Thus $F=\sqrt L$ is positive, analytic and strongly convex. Replacing $y$ by
+$-y$ leaves $w,s,r^2$ unchanged, proving reversibility.
+
+Finally $w+s=|x|^2$ and \eqref{einstein} give
+\[
+ \Ric=r^2R(f)=r^2(w+s)f=|x|^2F^2.
+\]
+The ball is connected and $|x|^2$ is nonconstant on it. This completes the proof.
+\hfill$\square$
+
+\bigskip
+The exact metric is specified by the recursion and the convergence proof.
+The radius is only required to be sufficiently small. Neither a closed formula
+for the whole sum nor an explicit radius is needed for the asserted local
+counterexample.
+\end{document}
